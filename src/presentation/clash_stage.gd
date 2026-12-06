@@ -72,12 +72,3 @@ func _fighter(side: int) -> Fighter:
 
 func _wait(seconds: float) -> void:
 	await get_tree().create_timer(seconds / speed).timeout
-
-
-func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_SPACE:
-		var rng := RandomNumberGenerator.new()
-		rng.randomize()
-		var a := SkillData.make(&"golpe", 4, 3, 2, SkillData.Stone.RED)
-		var b := SkillData.make(&"garra", 3, 4, 2, SkillData.Stone.YELLOW)
-		play(Clash.resolve(a, 0, b, 0, rng))

@@ -12,8 +12,8 @@ static func resolve(a: SkillData, light_a: int, b: SkillData, light_b: int, rng:
 		var lit_a := Sparks.roll(sa, light_a, rng)
 		var lit_b := Sparks.roll(sb, light_b, rng)
 
-		var power_a: int = a.base_power + bonus_a + lit_a.count(true) * a.spark_bonus
-		var power_b: int = b.base_power + bonus_b + lit_b.count(true) * b.spark_bonus
+		var power_a: int = maxi(0, a.base_power + bonus_a + lit_a.count(true) * a.spark_bonus)
+		var power_b: int = maxi(0, b.base_power + bonus_b + lit_b.count(true) * b.spark_bonus)
 
 		if power_a < power_b:
 			sa -= 1
@@ -54,6 +54,7 @@ static func resolve(a: SkillData, light_a: int, b: SkillData, light_b: int, rng:
 		var damage: int = winner_skill.base_power + winner_bonus
 		if acendeu:
 			damage += winner_skill.spark_bonus
+			damage = maxi(damage, 0)
 		result.hits.append(damage)
 
 	return result
