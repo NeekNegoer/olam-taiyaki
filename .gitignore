@@ -14,3 +14,4 @@ addons/godot_super-wakatime/wakatime-cli*
 /git_status.txt
 /publicar_git.bat
 /git_push.txt
+.vscode/settings.json

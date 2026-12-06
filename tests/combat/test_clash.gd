@@ -44,3 +44,20 @@ func test_empate_eterno_termina() -> void:
 	var r := Clash.resolve(x, 0, x, 0, _rng(3))
 	assert_eq(r.rounds.size(), 100)
 	assert_eq(r.winner, 0)
+
+# Testes do limite em 0 (escritos pelo Claude, 05/12): poder e dano nunca ficam negativos.
+func test_poder_nunca_negativo() -> void:
+	var a := SkillData.make(&"a", 5, 3, -12, SkillData.Stone.BLACK)
+	var b := SkillData.make(&"b", 5, 3, 2, SkillData.Stone.RED)
+	for s in 20:
+		var r := Clash.resolve(a, 10, b, 0, _rng(s))
+		for rodada in r.rounds:
+			assert_gte(rodada["power_a"], 0)
+
+func test_dano_nunca_negativo() -> void:
+	var a := SkillData.make(&"a", 2, 3, -12, SkillData.Stone.BLACK)
+	var b := SkillData.make(&"b", 5, 0, 1, SkillData.Stone.RED)
+	for s in 20:
+		var r := Clash.resolve(a, 10, b, 0, _rng(s))
+		for dano in r.hits:
+			assert_gte(dano, 0)
