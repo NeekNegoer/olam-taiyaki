@@ -14,23 +14,39 @@ var playing: bool = false
 @onready var fighter_b: Fighter = $FighterB
 
 
-func play(result: ClashResult) -> void:
+func play(result: ClashResult, a: SkillData, b: SkillData) -> void:
 	if playing:
 		return
 	playing = true
 	var steps := ClashTimeline.build(result)
+	var poder_a := 0
+	var poder_b := 0
 	for step in steps:
 		match step["type"]:
 			"round":
 				var rodada: Dictionary = result.rounds[step["index"]]
 				fighter_a.show_sparks(rodada["lit_a"].size())
 				fighter_b.show_sparks(rodada["lit_b"].size())
+				poder_a = a.base_power
+				poder_b = b.base_power
+				fighter_a.reset_power(poder_a)
+				fighter_b.reset_power(poder_b)
 			"spark":
 				var faisca := _fighter(step["side"]).spark(step["slot"])
 				if step["lit"]:
 					faisca.ignite()
 				else:
 					faisca.snuff()
+				if step["lit"]:
+					if step["side"] == 0:
+						poder_a += a.spark_bonus
+
+					else:
+						poder_b += b.spark_bonus
+				if step["side"] == 0:
+					fighter_a.show_power(maxi(poder_a,0))
+				else:
+					fighter_b.show_power(maxi(poder_b,0))
 				await _wait(SPARK_DELAY)
 			"resolve":
 				var perdedor: int = step["loser"]
@@ -51,6 +67,8 @@ func play(result: ClashResult) -> void:
 				var perdedor: int = 1 - vencedor
 				_fighter(vencedor).show_sparks(result.hits.size())
 				_fighter(perdedor).show_sparks(0)
+				fighter_a.hide_power()
+				fighter_b.hide_power()
 				await _wait(ROUND_PAUSE)
 			"hit":
 				var vencedor: int = step["side"]
@@ -58,6 +76,7 @@ func play(result: ClashResult) -> void:
 				await _fighter(vencedor).lunge()
 				_fighter(vencedor).spark(step["index"]).ignite()
 				_fighter(perdedor).flash()
+				_fighter(perdedor).show_damage(step["damage"])
 				camera.shake()
 				await HitStop.freeze(get_tree())
 				_fighter(vencedor).return_home()

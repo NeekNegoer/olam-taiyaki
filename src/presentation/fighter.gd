@@ -7,8 +7,10 @@ const SPARK_SCENE := preload("res://scenes/combat/spark_view.tscn")
 @onready var body: Polygon2D = $Body
 @onready var name_label: Label = $NameLabel
 @onready var spark_row: Node2D = $SparkRow
+@onready var power_label: Label = $PowerLabel
 
 var home: Vector2
+var _power: int = 0
 
 
 func _ready() -> void:
@@ -56,3 +58,37 @@ func show_sparks(count: int) -> void:
 
 func spark(slot: int) -> SparkView:
 	return spark_row.get_child(slot)
+
+func show_power(value: int) -> void:
+	if value > _power:
+		power_label.modulate = Color.GREEN
+	elif value < _power:
+		power_label.modulate = Color.RED
+	else:
+		power_label.modulate = SparkView.SNUFF_COLOR
+	_power = value
+	power_label.text = str(value)
+	power_label.visible = true
+	var t := create_tween()
+	t.tween_property(power_label, "scale", Vector2(1.3, 1.3), 0.06)
+	t.tween_property(power_label, "scale", Vector2.ONE, 0.1)
+
+func reset_power(value: int) -> void:
+	_power = value
+	power_label.modulate = SparkView.SNUFF_COLOR
+	power_label.text = str(_power)
+	power_label.visible = true
+
+func hide_power() -> void:
+	power_label.visible = false
+
+func show_damage(value: int) -> void:
+	var l := Label.new()
+	l.text = "-" + str(value)
+	l.add_theme_font_size_override("font_size", 28)
+	add_child(l)
+	l.position = Vector2(-20, -220)
+	var t := create_tween().set_parallel()
+	t.tween_property(l, "position:y", l.position.y - 40, 0.6).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	t.tween_property(l, "modulate:a", 0.0, 0.6)
+	t.chain().tween_callback(l.queue_free)
