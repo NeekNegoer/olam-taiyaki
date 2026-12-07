@@ -9,6 +9,9 @@ enum Stone {RED, YELLOW, WHITE, BLACK}
 @export var sparks: int
 @export var spark_bonus: int
 @export var stone: Stone
+@export var pair: Virtue.Pair
+@export var dark: bool = false
+
 
 static func make(p_id: StringName, p_base_power: int, p_sparks: int, p_spark_bonus: int, p_stone: Stone) -> SkillData:
 	var s := SkillData.new()
