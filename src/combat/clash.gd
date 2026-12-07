@@ -50,11 +50,12 @@ static func resolve(a: SkillData, light_a: int, b: SkillData, light_b: int, rng:
 		winner_bonus = bonus_b
 
 	var lit := Sparks.roll(winner_sparks, winner_light, rng)
+	var poder: int = winner_skill.base_power + winner_bonus
 	for acendeu in lit:
-		var damage: int = winner_skill.base_power + winner_bonus
 		if acendeu:
-			damage += winner_skill.spark_bonus
-			damage = maxi(damage, 0)
-		result.hits.append(damage)
+			poder += winner_skill.spark_bonus
+			poder = maxi(poder, 0)
+		result.hit_lit.append(acendeu)
+		result.hits.append(poder)
 
 	return result

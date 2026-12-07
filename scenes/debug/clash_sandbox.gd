@@ -6,9 +6,10 @@ extends Control
 @onready var chance_label: Label = %ChanceLabel
 @onready var clash_button: Button = %ClashButton
 @onready var log_label: RichTextLabel = %Log
+@onready var stage: ClashStage = $ClashStage
 
 var skill_a := SkillData.make(&"golpe", 4, 3, 2, SkillData.Stone.RED)
-var skill_b := SkillData.make(&"garra", 3, 4, 2, SkillData.Stone.YELLOW)
+var skill_b := SkillData.make(&"aperto", 20, 3, -6, SkillData.Stone.BLACK)
 
 
 func _ready() -> void:
@@ -24,6 +25,8 @@ func atualizar_chance(_valor: float = 0) -> void:
 
 
 func confrontar() -> void:
+	if stage.playing:
+		return
 	var rng := RandomNumberGenerator.new()
 	rng.randomize()
 	
@@ -46,6 +49,10 @@ func confrontar() -> void:
 	var nome_vencedor = "A" if resultado.winner == 0 else "B"
 	log_label.append_text("\nVencedor: %s\n" % nome_vencedor)
 	log_label.append_text("Golpes: %s" % str(resultado.hits))
+
+	clash_button.disabled = true
+	await stage.play(resultado, skill_a, skill_b)
+	clash_button.disabled = false
 
 
 func faiscas_texto(lit: Array) -> String:

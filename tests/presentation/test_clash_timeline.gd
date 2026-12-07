@@ -5,7 +5,9 @@ func _result() -> ClashResult:
 	r.winner = 0
 	r.rounds.append({"power_a": 8, "power_b": 5, "lit_a": [true, false], "lit_b": [false], "sparks_a": 2, "sparks_b": 0})
 	r.hits.append(4)
+	r.hit_lit.append(false)
 	r.hits.append(6)
+	r.hit_lit.append(true)
 	return r
 
 func _types(steps: Array[Dictionary]) -> Array:
@@ -33,6 +35,7 @@ func test_sem_rodadas() -> void:
 	var r := ClashResult.new()
 	r.winner = 1
 	r.hits.append(3)
+	r.hit_lit.append(false)
 	assert_eq(_types(ClashTimeline.build(r)), ["winner", "hit"])
 
 func test_empate_na_rodada() -> void:
@@ -40,3 +43,10 @@ func test_empate_na_rodada() -> void:
 	r.rounds.append({"power_a": 5, "power_b": 5, "lit_a": [], "lit_b": [], "sparks_a": 1, "sparks_b": 1})
 	var steps := ClashTimeline.build(r)
 	assert_eq(steps[1]["loser"], -1)
+
+
+# Golpe sabe se a faísca acendeu (escrito pelo Claude, 07/12)
+func test_golpe_sabe_se_acendeu() -> void:
+	var steps := ClashTimeline.build(_result())
+	assert_eq(steps[6]["lit"], false)
+	assert_eq(steps[7]["lit"], true)

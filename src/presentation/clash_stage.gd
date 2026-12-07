@@ -74,7 +74,10 @@ func play(result: ClashResult, a: SkillData, b: SkillData) -> void:
 				var vencedor: int = step["side"]
 				var perdedor: int = 1 - vencedor
 				await _fighter(vencedor).lunge()
-				_fighter(vencedor).spark(step["index"]).ignite()
+				if step["lit"]:
+					_fighter(vencedor).spark(step["index"]).ignite()
+				else:
+					_fighter(vencedor).spark(step["index"]).snuff()
 				_fighter(perdedor).flash()
 				_fighter(perdedor).show_damage(step["damage"])
 				camera.shake()

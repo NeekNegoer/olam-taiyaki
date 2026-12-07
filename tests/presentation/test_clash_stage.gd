@@ -9,7 +9,9 @@ func _result() -> ClashResult:
 	r.winner = 0
 	r.rounds.append({"power_a": 8, "power_b": 5, "lit_a": [true, false], "lit_b": [false], "sparks_a": 2, "sparks_b": 0})
 	r.hits.append(4)
+	r.hit_lit.append(false)
 	r.hits.append(6)
+	r.hit_lit.append(true)
 	return r
 
 
@@ -43,6 +45,7 @@ func test_sem_rodadas() -> void:
 	var r := ClashResult.new()
 	r.winner = 1
 	r.hits.append(3)
+	r.hit_lit.append(false)
 	var stage = _stage()
 	watch_signals(stage)
 	await stage.play(r, skill_a, skill_b)

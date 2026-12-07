@@ -61,3 +61,30 @@ func test_dano_nunca_negativo() -> void:
 		var r := Clash.resolve(a, 10, b, 0, _rng(s))
 		for dano in r.hits:
 			assert_gte(dano, 0)
+
+# Cada golpe guarda se a faísca acendeu, e o dano bate com isso (escrito pelo Claude, 07/12)
+func test_golpe_guarda_se_acendeu() -> void:
+	var a := SkillData.make(&"a", 20, 3, -6, SkillData.Stone.BLACK)
+	var b := SkillData.make(&"b", 5, 0, 1, SkillData.Stone.RED)
+	for s in 20:
+		var r := Clash.resolve(a, 0, b, 0, _rng(s))
+		assert_eq(r.hit_lit.size(), r.hits.size())
+		# O poder acumula: começa em 20 e cada faísca acesa tira 6 (nunca abaixo de 0).
+		var poder := 20
+		for i in r.hits.size():
+			if r.hit_lit[i]:
+				poder = maxi(poder - 6, 0)
+			assert_eq(r.hits[i], poder)
+
+
+# Poder acumula golpe a golpe no positivo também (escrito pelo Claude, 07/12)
+func test_poder_acumula_nos_golpes() -> void:
+	var a := SkillData.make(&"a", 4, 3, 4, SkillData.Stone.RED)
+	var b := SkillData.make(&"b", 5, 0, 1, SkillData.Stone.RED)
+	for s in 20:
+		var r := Clash.resolve(a, 0, b, 0, _rng(s))
+		var poder := 4
+		for i in r.hits.size():
+			if r.hit_lit[i]:
+				poder += 4
+			assert_eq(r.hits[i], poder)

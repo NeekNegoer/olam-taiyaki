@@ -15,3 +15,6 @@ addons/godot_super-wakatime/wakatime-cli*
 /publicar_git.bat
 /git_push.txt
 .vscode/settings.json
+
+# Brainstorm escrito pelo Claude
+docs/ideias-combate.md
