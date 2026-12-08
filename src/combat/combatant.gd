@@ -17,6 +17,7 @@ var hp: int
 var light: int = 0
 var awakening: int = 0
 var skills: Array[SkillData]
+var resist : Dictionary = {}
 
 func _init(p_name: String, p_max_hp: int, p_skills: Array[SkillData] = []) -> void:
 	display_name = p_name
@@ -48,3 +49,7 @@ func awaken() -> bool:
 	awakening = 0
 	add_light(-AWAKENING_LIGHT_COST)
 	return true
+
+func damage_mult(p: Virtue.Pair) -> float:
+	var tier = resist.get(p, Resistance.Tier.NORMAL)
+	return Resistance.MULT[tier]

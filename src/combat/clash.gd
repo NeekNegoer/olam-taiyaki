@@ -12,8 +12,8 @@ static func resolve(a: SkillData, light_a: int, b: SkillData, light_b: int, rng:
 		var lit_a := Sparks.roll(sa, light_a, rng)
 		var lit_b := Sparks.roll(sb, light_b, rng)
 
-		var power_a: int = maxi(0, a.base_power + bonus_a + lit_a.count(true) * a.spark_bonus)
-		var power_b: int = maxi(0, b.base_power + bonus_b + lit_b.count(true) * b.spark_bonus)
+		var power_a: int = maxi(0, a.base_power + bonus_a + lit_a.count(true) * (a.spark_bonus + a.clash_bonus))
+		var power_b: int = maxi(0, b.base_power + bonus_b + lit_b.count(true) * (b.spark_bonus + b.clash_bonus))
 
 		if power_a < power_b:
 			sa -= 1
