@@ -10,7 +10,7 @@ func test_luz_limitada() -> void:
 func test_dano_nao_negativo() -> void:
 	var c := Combatant.new("Ben", 20)
 	c.take_damage(25)
-	assert_eq(c.hp, 0)
+	assert_eq(c.vigor, 0)
 	assert_true(c.is_down())
 
 func test_panico_so_no_minimo() -> void:

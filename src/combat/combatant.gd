@@ -12,27 +12,40 @@ const AWAKENING_LIGHT_COST := 5
 const AWAKENING_MIN_LIGHT := -5
 
 var display_name: String
-var max_hp: int
-var hp: int
+var max_vigor: int
+var vigor: int
 var light: int = 0
 var awakening: int = 0
 var skills: Array[SkillData]
 var resist : Dictionary = {}
 
-func _init(p_name: String, p_max_hp: int, p_skills: Array[SkillData] = []) -> void:
+func _init(p_name: String, p_max_vigor: int, p_skills: Array[SkillData] = []) -> void:
 	display_name = p_name
-	max_hp = p_max_hp
-	hp = p_max_hp
+	max_vigor = p_max_vigor
+	vigor = p_max_vigor
 	skills = p_skills
 
 func add_light(amount: int) -> void:
 	light = clampi(light + amount, Sparks.LIGHT_MIN, Sparks.LIGHT_MAX)
 
 func take_damage(amount: int) -> void:
-	hp = maxi(hp - amount, 0)
+	vigor = maxi(vigor - amount, 0)
 
 func is_down() -> bool:
-	return hp == 0
+	return vigor == 0
+
+
+func spend(amount: int) -> void:
+	vigor = maxi(vigor - amount, 0)
+
+
+func gain(amount: int) -> void:
+	vigor = mini(vigor + amount, max_vigor)
+
+
+func reset() -> void:
+	vigor = max_vigor
+
 
 func is_panicking() -> bool:
 	return light == Sparks.LIGHT_MIN
