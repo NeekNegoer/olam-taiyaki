@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://clykmeucdueea" path="res://src/presentation/clash_stage.gd" id="1_n3w3y"]
 [ext_resource type="Script" uid="uid://cbpoyan0xo4jt" path="res://src/presentation/camera_fx.gd" id="1_qckn2"]
 [ext_resource type="PackedScene" uid="uid://c6hu3t5jtprmx" path="res://scenes/combat/fighter.tscn" id="2_fghtr"]
+[ext_resource type="SpriteFrames" uid="uid://b75c80h6nsaer" path="res://assets/art/combat/characters/Ben/ben_frames.tres" id="4_brhjk"]
 
 [node name="ClashStage" type="Node2D" unique_id=619610909]
 script = ExtResource("1_n3w3y")
@@ -13,6 +14,7 @@ script = ExtResource("1_qckn2")
 
 [node name="FighterA" parent="." unique_id=868401419 instance=ExtResource("2_fghtr")]
 position = Vector2(400, 400)
+frames = ExtResource("4_brhjk")
 
 [node name="FighterB" parent="." unique_id=1325272865 instance=ExtResource("2_fghtr")]
 position = Vector2(800, 400)

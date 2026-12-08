@@ -39,10 +39,10 @@ func play(result: ClashResult, a: SkillData, b: SkillData) -> void:
 					faisca.snuff()
 				if step["lit"]:
 					if step["side"] == 0:
-						poder_a += a.spark_bonus
+						poder_a += a.spark_bonus + a.clash_bonus
 
 					else:
-						poder_b += b.spark_bonus
+						poder_b += b.spark_bonus + b.clash_bonus
 				if step["side"] == 0:
 					fighter_a.show_power(maxi(poder_a,0))
 				else:
@@ -50,17 +50,23 @@ func play(result: ClashResult, a: SkillData, b: SkillData) -> void:
 				await _wait(SPARK_DELAY)
 			"resolve":
 				var perdedor: int = step["loser"]
+				fighter_a.play_pose(&"clash")
+				fighter_b.play_pose(&"clash")
 				fighter_a.lunge()
 				await fighter_b.lunge()
 				camera.punch()
 				if perdedor == 0:
 					fighter_a.flash()
+					fighter_a.play_pose(&"hit")
 					await fighter_a.recoil()
 				elif perdedor == 1:
 					fighter_b.flash()
+					fighter_b.play_pose(&"hit")
 					await fighter_b.recoil()
 				fighter_a.return_home()
 				await fighter_b.return_home()
+				fighter_a.play_pose(&"idle")
+				fighter_b.play_pose(&"idle")
 				await _wait(ROUND_PAUSE)
 			"winner":
 				var vencedor: int = step["side"]
@@ -73,17 +79,22 @@ func play(result: ClashResult, a: SkillData, b: SkillData) -> void:
 			"hit":
 				var vencedor: int = step["side"]
 				var perdedor: int = 1 - vencedor
+				var skill := a if vencedor == 0 else b
+				_fighter(vencedor).play_pose(_fighter(vencedor).hit_anim(skill.id, step["index"]))
 				await _fighter(vencedor).lunge()
 				if step["lit"]:
 					_fighter(vencedor).spark(step["index"]).ignite()
 				else:
 					_fighter(vencedor).spark(step["index"]).snuff()
 				_fighter(perdedor).flash()
+				_fighter(perdedor).play_pose(&"hit")
 				_fighter(perdedor).show_damage(step["damage"])
 				camera.shake()
 				await HitStop.freeze(get_tree())
 				_fighter(vencedor).return_home()
 				await _fighter(perdedor).recoil()
+				fighter_a.play_pose(&"idle")
+				fighter_b.play_pose(&"idle")
 	playing = false
 	finished.emit()
 

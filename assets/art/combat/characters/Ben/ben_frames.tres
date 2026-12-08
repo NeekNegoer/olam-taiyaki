@@ -1,0 +1,14 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://b75c80h6nsaer"]
+
+[ext_resource type="Texture2D" uid="uid://bm207mi4dt8qm" path="res://assets/art/combat/characters/Ben/Idle/ben_idle.png" id="1_eu03e"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_eu03e")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 7.0
+}]

@@ -4,10 +4,11 @@ extends Node2D
 @export var facing: int = 1
 const SPARK_SCENE := preload("res://scenes/combat/spark_view.tscn")
 
-@onready var body: Polygon2D = $Body
+@onready var body: AnimatedSprite2D = $Body
 @onready var name_label: Label = $NameLabel
 @onready var spark_row: Node2D = $SparkRow
 @onready var power_label: Label = $PowerLabel
+@export var frames: SpriteFrames
 
 var home: Vector2
 var _power: int = 0
@@ -15,7 +16,30 @@ var _power: int = 0
 
 func _ready() -> void:
 	home = global_position
-	body.scale.x = facing
+	body.flip_h = facing == -1
+	if frames:
+		body.sprite_frames = frames
+	play_pose(&"idle")
+
+
+func play_pose(anim: StringName) -> void:
+	if body.sprite_frames == null:
+		return
+	if body.sprite_frames.has_animation(anim):
+		body.play(anim)
+	else:
+		body.play("idle")
+
+
+func hit_anim(skill_id: StringName, i: int) -> StringName:
+	if body.sprite_frames == null:
+		return &"idle"
+	else:
+		for n in range(i +1, 0, -1):
+			var anim := StringName("%s_%d" % [skill_id, n])
+			if body.sprite_frames.has_animation(anim):
+				return anim
+	return &"idle"
 
 
 func lunge(distance: float = 120.0, duration: float = 0.25) -> void:
