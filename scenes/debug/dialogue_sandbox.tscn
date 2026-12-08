@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://gov77g1hdvk"]
+
+[ext_resource type="Script" uid="uid://c2guqffxyyb48" path="res://scenes/debug/dialogue_sandbox.gd" id="1_nqsy5"]
+[ext_resource type="PackedScene" uid="uid://x5efnwlxoyi4" path="res://scenes/ui/dialogue_box.tscn" id="2_4wxdm"]
+
+[node name="DialogueSandbox" type="Node" unique_id=1127410350]
+script = ExtResource("1_nqsy5")
+
+[node name="DialogueBox" parent="." unique_id=1981440170 instance=ExtResource("2_4wxdm")]

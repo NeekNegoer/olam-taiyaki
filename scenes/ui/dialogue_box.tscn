@@ -1,0 +1,117 @@
+[gd_scene format=3 uid="uid://x5efnwlxoyi4"]
+
+[ext_resource type="Script" uid="uid://bb3j2d0nk6wff" path="res://src/presentation/dialogue_box.gd" id="1_6iboe"]
+[ext_resource type="Script" uid="uid://drsxi5eg4wmok" path="res://src/presentation/skip_ring.gd" id="1_xg44k"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g0pve"]
+corner_radius_top_left = 32
+corner_radius_top_right = 32
+corner_radius_bottom_right = 32
+corner_radius_bottom_left = 32
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e2q2g"]
+corner_radius_top_left = 32
+corner_radius_top_right = 32
+corner_radius_bottom_right = 32
+corner_radius_bottom_left = 32
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dt4g1"]
+corner_radius_top_left = 32
+corner_radius_top_right = 32
+corner_radius_bottom_right = 32
+corner_radius_bottom_left = 32
+
+[node name="DialogueBox" type="CanvasLayer" unique_id=1981440170]
+script = ExtResource("1_6iboe")
+
+[node name="Root" type="Control" parent="." unique_id=1664129010]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="Root" unique_id=1068622134]
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="HBox" type="HBoxContainer" parent="Root/PanelContainer" unique_id=1803525437]
+layout_mode = 2
+
+[node name="PortraitBG" type="ColorRect" parent="Root/PanelContainer/HBox" unique_id=976389260]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 160)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Portrait" type="TextureRect" parent="Root/PanelContainer/HBox/PortraitBG" unique_id=100549030]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Initial" type="Label" parent="Root/PanelContainer/HBox/PortraitBG" unique_id=91088212]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 72
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBox" type="VBoxContainer" parent="Root/PanelContainer/HBox" unique_id=1726195646]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="NameLabel" type="Label" parent="Root/PanelContainer/HBox/VBox" unique_id=428415631]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Text" type="RichTextLabel" parent="Root/PanelContainer/HBox/VBox" unique_id=596511932]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="SkipButton" type="Button" parent="Root" unique_id=1650467875]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -8.0
+offset_bottom = 8.0
+grow_horizontal = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_g0pve")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_e2q2g")
+theme_override_styles/hover = SubResource("StyleBoxFlat_dt4g1")
+
+[node name="SkipRing" type="Control" parent="Root/SkipButton" unique_id=872042977]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_xg44k")
