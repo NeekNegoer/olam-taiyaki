@@ -105,3 +105,8 @@ func _fighter(side: int) -> Fighter:
 
 func _wait(seconds: float) -> void:
 	await get_tree().create_timer(seconds / speed).timeout
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_BACKSPACE:
+		Engine.time_scale = 0.0 if Engine.time_scale > 0.0 else 1.0

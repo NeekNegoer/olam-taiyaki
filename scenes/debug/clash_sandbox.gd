@@ -73,7 +73,7 @@ func faiscas_texto(lit: Array) -> String:
 	var texto := ""
 	for acendeu in lit:
 		if acendeu:
-			texto += "🔥"
+			texto += "*"
 		else:
 			texto += "·"
 	return texto
