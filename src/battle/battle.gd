@@ -137,5 +137,19 @@ func finish() -> State:
     if st == State.LOST:
         restart()
     return st
-        
+
+
+func next_ally() -> Combatant:
+    for c in allies:
+        if c.can_act() and not has_planned(c):
+            return c
+    return null
+
+
+func plan_enemies() -> void:
+    for e in enemies:
+        if e.can_act() and not has_planned(e):
+            var action: Action = EnemyAI.choose(e, allies, rng)
+            if action != null:
+                plan(action)       
 
