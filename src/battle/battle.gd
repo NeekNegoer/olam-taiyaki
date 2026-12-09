@@ -47,3 +47,71 @@ func state() -> State:
     if Combatant.all_down(allies):
         return State.LOST
     return State.ONGOING
+
+func _counter_of(a: Action) -> Action:
+    for b in actions:
+        if b.actor == a.target and b.target == a.actor:
+            return b
+    return null
+
+
+func _apply(skill: SkillData, r: ClashResult, target: Combatant) -> int:
+    var total := 0
+    for h in r.hits:
+        var damage := Damage.final(h, skill, target)
+        target.take_damage(damage)
+        total += damage
+    target.on_hit(skill)
+    field.on_skill(skill)
+    return total
+
+
+func _hit(a: Action) -> Dictionary:
+    var r := Clash.unopposed(a.skill, field.light_for(a.actor), rng)
+    var dmg := _apply(a.skill, r, a.target)
+    return {
+        "kind": "hit",
+        "actor": a.actor,
+        "target": a.target,
+        "skill": a.skill,
+        "result": r,
+        "damage": dmg
+    }
+
+
+func _clash(a: Action, b: Action) -> Dictionary:
+    var r := Clash.resolve(a.skill, field.light_for(a.actor), b.skill, field.light_for(b.actor), rng)
+    var win: Action = a if r.winner == 0 else b
+    var lose: Action = b if r.winner == 0 else a
+    win.actor.on_clash_won()
+    lose.actor.on_clash_lost()
+    var dmg := _apply(win.skill, r, lose.actor)
+    return {
+        "kind": "clash",
+        "actor": win.actor,
+        "target": lose.actor,
+        "skill_a": a.skill,
+        "skill_b": b.skill,
+        "result": r,
+        "damage": dmg
+    }
+
+
+func resolve_round() -> Array[Dictionary]:
+    var results: Array[Dictionary] = []
+    var done: Array[Action] = []
+    for a in actions:
+        if a in done:
+            continue
+        done.append(a)
+        if not a.actor.can_act() or a.target.is_down():
+            continue
+        var counter := _counter_of(a)
+        if counter != null:
+            done.append(counter)
+            results.append(_clash(a, counter))
+        else:
+            results.append(_hit(a))
+    actions.clear()
+    round_number += 1
+    return results
