@@ -7,7 +7,7 @@ func test_espelho_perto_de_meio() -> void:
 
 func test_luz_aumenta_chance() -> void:
 	var x := SkillData.make(&"x", 4, 2, 2, SkillData.Stone.RED)
-	assert_gt(ClashOdds.win_chance(x, 10, x, -10), 0.85)
+	assert_gt(ClashOdds.win_chance(x, 45, x, -45), 0.85)
 
 func test_estavel() -> void:
 	var a := SkillData.make(&"a", 4, 3, 2, SkillData.Stone.RED)

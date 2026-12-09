@@ -25,8 +25,8 @@ grow_vertical = 2
 [node name="LightA" type="SpinBox" parent="UI/VBoxContainer" unique_id=1398578676]
 unique_name_in_owner = true
 layout_mode = 2
-min_value = -10.0
-max_value = 10.0
+min_value = -30.0
+max_value = 30.0
 
 [node name="PowerA" type="SpinBox" parent="UI/VBoxContainer" unique_id=2087073888]
 unique_name_in_owner = true
@@ -54,8 +54,8 @@ prefix = "A bônus"
 [node name="LightB" type="SpinBox" parent="UI/VBoxContainer" unique_id=1325578009]
 unique_name_in_owner = true
 layout_mode = 2
-min_value = -10.0
-max_value = 10.0
+min_value = -30.0
+max_value = 30.0
 
 [node name="PowerB" type="SpinBox" parent="UI/VBoxContainer" unique_id=935287671]
 unique_name_in_owner = true

@@ -1,12 +1,15 @@
 class_name Combatant
 extends RefCounted
 
-const LIGHT_CLASH_WIN := 1
-const LIGHT_CLASH_LOSS := -1
-const LIGHT_ALLY_DOWN := -2
-const LIGHT_NIGHT_START := -3
+const LIGHT_CLASH_WIN := 3
+const LIGHT_CLASH_LOSS := -3
+const LIGHT_ALLY_DOWN := -6
+const LIGHT_NIGHT_START := -10
 
-const AWAKENING_MAX := 100
+const RESIST_THRESHOLD := -20
+const RESIST_LIGHT := 15
+const RESISTIR_VIGOR := 5
+
 const AWAKENING_PER_CLASH_WIN := 20
 const AWAKENING_LIGHT_COST := 5
 const AWAKENING_MIN_LIGHT := -5
@@ -15,7 +18,8 @@ var display_name: String
 var max_vigor: int
 var vigor: int
 var light: int = 0
-var awakening: int = 0
+var dark: bool = false
+var resistir_unlocked: bool = false
 var skills: Array[SkillData]
 var resist : Dictionary = {}
 
@@ -51,6 +55,7 @@ func gain(amount: int) -> void:
 
 func reset() -> void:
 	vigor = max_vigor
+	light = 0
 
 
 static func all_down(team: Array[Combatant]) -> bool:
@@ -60,22 +65,36 @@ static func all_down(team: Array[Combatant]) -> bool:
 	return true
 
 
-func is_panicking() -> bool:
+func is_escurecido() -> bool:
 	return light == Sparks.LIGHT_MIN
 
-func gain_awakening(amount: int) -> void:
-	awakening = clampi(awakening + amount, 0, AWAKENING_MAX)
 
-func can_awaken() -> bool:
-	return awakening == AWAKENING_MAX and light - AWAKENING_LIGHT_COST >= AWAKENING_MIN_LIGHT
+func on_clash_won() -> void:
+	add_light(LIGHT_CLASH_WIN)
 
-func awaken() -> bool:
-	if not can_awaken():
+
+func on_clash_lost() -> void:
+	add_light(LIGHT_CLASH_LOSS)
+
+
+func on_hit(skill: SkillData) -> void:
+	add_light(skill.light_on_hit)
+
+
+func can_resist() -> bool:
+	return resistir_unlocked and can_act() and light <= RESIST_THRESHOLD and not is_escurecido()
+
+
+func resist_sin() -> bool:
+	if not can_resist():
 		return false
-	awakening = 0
-	add_light(-AWAKENING_LIGHT_COST)
+	light = RESIST_LIGHT
+	spend(RESISTIR_VIGOR)
 	return true
+
 
 func damage_mult(p: Virtue.Pair) -> float:
 	var tier = resist.get(p, Resistance.Tier.NORMAL)
+	if is_escurecido() and tier > Resistance.Tier.NORMAL:
+		tier = Resistance.Tier.WEAK
 	return Resistance.MULT[tier]
