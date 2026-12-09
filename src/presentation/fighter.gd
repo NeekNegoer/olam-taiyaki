@@ -3,6 +3,7 @@ extends Node2D
 
 @export var facing: int = 1
 const SPARK_SCENE := preload("res://scenes/combat/spark_view.tscn")
+const DOWN_COLOR := Color(0.35, 0.35, 0.4)
 
 @onready var body: AnimatedSprite2D = $Body
 @onready var name_label: Label = $NameLabel
@@ -116,3 +117,18 @@ func show_damage(value: int) -> void:
 	t.tween_property(l, "position:y", l.position.y - 40, 0.6).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	t.tween_property(l, "modulate:a", 0.0, 0.6)
 	t.chain().tween_callback(l.queue_free)
+
+
+
+func show_down(spark_count: int) -> void:
+	play_pose(&"down")
+	modulate = DOWN_COLOR
+	hide_power()
+	show_sparks(spark_count)
+	for s in spark_row.get_children():
+		s.snuff()
+
+
+func revive() -> void:
+	modulate = Color.WHITE
+	play_pose(&"idle")

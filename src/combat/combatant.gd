@@ -35,16 +35,29 @@ func is_down() -> bool:
 	return vigor == 0
 
 
+func can_act() -> bool:
+	return not is_down()
+
+
 func spend(amount: int) -> void:
 	vigor = maxi(vigor - amount, 0)
 
 
 func gain(amount: int) -> void:
+	if is_down():
+		return
 	vigor = mini(vigor + amount, max_vigor)
 
 
 func reset() -> void:
 	vigor = max_vigor
+
+
+static func all_down(team: Array[Combatant]) -> bool:
+	for c in team:
+		if not c.is_down():
+			return false
+	return true
 
 
 func is_panicking() -> bool:
