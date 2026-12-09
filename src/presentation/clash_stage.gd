@@ -107,6 +107,23 @@ func _wait(seconds: float) -> void:
 	await get_tree().create_timer(seconds / speed).timeout
 
 
+static func sides(event: Dictionary) -> Array[Combatant]:
+	var a: Combatant = event["actor"]
+	var b: Combatant = event["target"]
+	if event["kind"] == "clash" and event["result"].winner == 1:
+		return [b, a]
+	return [a, b]
+
+func play_event(event: Dictionary) -> void:
+	var lados := sides(event)
+	fighter_a.bind(lados[0])
+	fighter_b.bind(lados[1])
+	if event["kind"] == "clash":
+		await play(event["result"], event["skill_a"], event["skill_b"])
+	else:
+		await play(event["result"], event["skill"], null)
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_BACKSPACE:
 		Engine.time_scale = 0.0 if Engine.time_scale > 0.0 else 1.0

@@ -132,3 +132,11 @@ func show_down(spark_count: int) -> void:
 func revive() -> void:
 	modulate = Color.WHITE
 	play_pose(&"idle")
+
+
+func bind(c: Combatant) -> void:
+	name_label.text = c.display_name
+	if c.is_down():
+		show_down(0)
+	else:
+		revive()
