@@ -68,4 +68,4 @@ func test_derrota_recomeca_a_luta():
 
 
 func test_fala_do_enosh_na_derrota():
-	assert_eq(Battle.DEFEAT_LINE, "Não... não foi assim.")
+	assert_eq(Battle.DEFEAT_LINE, "Não... Não foi assim...")

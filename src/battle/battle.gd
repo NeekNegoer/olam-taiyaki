@@ -9,6 +9,9 @@ var field := Battlefield.new()
 var rng := RandomNumberGenerator.new()
 var actions: Array[Action] = []
 var round_number: int = 1
+var standalone: bool = true
+
+const DEFEAT_LINE := "Não... Não foi assim..."
 
 
 func _init(p_allies: Array[Combatant], p_enemies: Array[Combatant]) -> void:
@@ -115,3 +118,24 @@ func resolve_round() -> Array[Dictionary]:
     actions.clear()
     round_number += 1
     return results
+
+
+func restart() -> void:
+    for c in allies + enemies:
+        c.reset()
+    actions.clear()
+    field.light = 0
+    round_number = 1
+
+
+func finish() -> State:
+    var st := state()
+    if st == State.WON and standalone:
+        for c in allies:
+            c.reset()
+        field.light = 0
+    if st == State.LOST:
+        restart()
+    return st
+        
+
