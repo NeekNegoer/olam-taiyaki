@@ -19,7 +19,7 @@ func before_each() -> void:
 
 
 func test_comeca_na_rodada_1_sem_acoes() -> void:
-	assert_eq(battle.round, 1)
+	assert_eq(battle.round_number, 1)
 	assert_eq(battle.actions.size(), 0)
 	assert_not_null(battle.field)
 	assert_eq(battle.state(), Battle.State.ONGOING)
