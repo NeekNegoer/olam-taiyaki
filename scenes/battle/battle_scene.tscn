@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://dk2s7m6bgwrvj"]
+
+[ext_resource type="Script" uid="uid://c7vgrbh61lbsc" path="res://src/battle/battle_scene.gd" id="1_6iigb"]
+[ext_resource type="PackedScene" uid="uid://dqv2pkn42tjg" path="res://scenes/combat/clash_stage.tscn" id="2_pu738"]
+
+[node name="BattleScene" type="Control" unique_id=1739235177]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_6iigb")
+
+[node name="Stage" parent="." unique_id=619610909 instance=ExtResource("2_pu738")]
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1485133048]
+
+[node name="FieldLabel" type="Label" parent="UI" unique_id=1381669399]
+unique_name_in_owner = true
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 23.0
+grow_horizontal = 2
+
+[node name="AllyList" type="VBoxContainer" parent="UI" unique_id=527393071]
+unique_name_in_owner = true
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="EnemyList" type="VBoxContainer" parent="UI" unique_id=1705632062]
+unique_name_in_owner = true
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -460.0
+offset_right = -10.0
+offset_bottom = 40.0
+grow_horizontal = 0
+
+[node name="InfoLabel" type="Label" parent="UI" unique_id=1431988038]
+unique_name_in_owner = true
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -23.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="SkillBar" type="HBoxContainer" parent="UI" unique_id=1085733036]
+unique_name_in_owner = true
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -86.0
+offset_right = 20.0
+offset_bottom = -46.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="TargetBar" type="HBoxContainer" parent="UI" unique_id=1747052203]
+unique_name_in_owner = true
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -40.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
