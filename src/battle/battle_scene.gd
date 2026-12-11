@@ -13,50 +13,105 @@ var battle: Battle
 
 
 func _ready() -> void:
-    var corte := SkillData.make(&"corte_rapido", 6, 3, 8, SkillData.Stone.RED)
-    corte.display_name = "Corte Rápido"
-    var tentar := SkillData.make(&"tentar", 20, 3, -8, SkillData.Stone.BLACK)
-    tentar.display_name = "Tentar"
-    var ben := Combatant.new("Ben", 20, [corte]as Array[SkillData])
-    var tzizah := Combatant.new("Tzizah", 20, [corte]as Array[SkillData])
-    var sombra1 := Combatant.new("Sombra", 20, [tentar]as Array[SkillData])
-    var sombra2 := Combatant.new("Sombra 2", 20, [tentar]as Array[SkillData])
-    battle = Battle.new([ben, tzizah]as Array[Combatant], [sombra1, sombra2]as Array[Combatant])
-    battle.rng.randomize()
-    refresh()
+	var corte := SkillData.make(&"corte_rapido", 6, 3, 8, SkillData.Stone.RED)
+	corte.display_name = "Corte Rápido"
+	var tentar := SkillData.make(&"tentar", 20, 3, -8, SkillData.Stone.BLACK)
+	tentar.display_name = "Tentar"
+	var ben := Combatant.new("Ben", 60, [corte]as Array[SkillData])
+	var tzizah := Combatant.new("Tzizah", 60, [corte]as Array[SkillData])
+	var sombra1 := Combatant.new("Sombra", 60, [tentar]as Array[SkillData])
+	var sombra2 := Combatant.new("Sombra 2", 60, [tentar]as Array[SkillData])
+	battle = Battle.new([ben, tzizah]as Array[Combatant], [sombra1, sombra2]as Array[Combatant])
+	battle.rng.randomize()
+	refresh()
+	start_turn()
 
 
 func refresh() -> void:
-    for n in ally_list.get_children():
-        n.queue_free()
-    for n in enemy_list.get_children():
-        n.queue_free()
-    for c in battle.allies:
-        var l := Label.new()
-        l.text = status_text(c)
-        ally_list.add_child(l)  
-    for c in battle.enemies:
-        var l := Label.new()
-        l.text = status_text(c)
-        enemy_list.add_child(l)
-        l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-    field_label.text = "Luz do campo: %d" % battle.field.light
+	for n in ally_list.get_children():
+		n.queue_free()
+	for n in enemy_list.get_children():
+		n.queue_free()
+	for c in battle.allies:
+		var l := Label.new()
+		l.text = status_text(c)
+		ally_list.add_child(l)  
+	for c in battle.enemies:
+		var l := Label.new()
+		l.text = status_text(c)
+		enemy_list.add_child(l)
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	field_label.text = "Luz do campo: %d" % battle.field.light
+
+
+func _clear(box: Node) -> void:
+	for n in box.get_children():
+		n.queue_free()
+
+
+func _run_round() -> void:
+	info_label.text = "Rodada %d" % battle.round_number
+	battle.plan_enemies()
+	var events := battle.resolve_round()
+	for e in events:
+		await clash_stage.play_event(e)
+		refresh()
+	var st := battle.finish()
+	refresh()
+	if st == Battle.State.WON:
+		info_label.text = "Vitória!"
+	elif st == Battle.State.LOST:
+		info_label.text = Battle.DEFEAT_LINE
+		await get_tree().create_timer(2).timeout
+		start_turn()
+	else:
+		start_turn()
+
+
+func start_turn() -> void:
+	var ally := battle.next_ally()
+	_clear(skill_bar)
+	_clear(target_bar)
+	if ally == null:
+		_run_round()
+		return
+	info_label.text = "Vez de %s" % ally.display_name
+	for s in ally.skills:
+		var b := Button.new()
+		b.text = s.display_name
+		b.pressed.connect(_on_skill.bind(ally, s))
+		skill_bar.add_child(b)
+
+
+func _on_skill(ally: Combatant, skill: SkillData) -> void:
+	_clear(target_bar)
+	for e in battle.enemies:
+		if e.is_down():
+			continue
+		var b := Button.new()
+		b.text = target_text(skill, e)
+		b.pressed.connect(_on_target.bind(ally, skill, e))
+		target_bar.add_child(b)
+
+
+
+func _on_target(ally: Combatant, skill: SkillData, target: Combatant) -> void:
+	battle.plan(Action.make(ally, skill, target))
+	start_turn()
 
 
 static func status_text(c: Combatant) -> String:
-    var texto := "%s  Vigor %d/%d  Luz %d" % [c.display_name, c.vigor, c.max_vigor, c.light]
-    if c.is_down():
-        texto += "  (Apagado)"
-    return texto
+	var texto := "%s  Vigor %d/%d  Luz %d" % [c.display_name, c.vigor, c.max_vigor, c.light]
+	if c.is_down():
+		texto += "  (Apagado)"
+	return texto
 
 
 static func target_text(skill, target) -> String:
-    var p := Damage.preview_percent(skill, target)
-    if p == 0:
-        return target.display_name
-    if p > 0:
-        return "%s (+%d%%)" % [target.display_name, p]
-    else:
-        return "%s (%d%%)" % [target.display_name, p]
-
-
+	var p := Damage.preview_percent(skill, target)
+	if p == 0:
+		return target.display_name
+	if p > 0:
+		return "%s (+%d%%)" % [target.display_name, p]
+	else:
+		return "%s (%d%%)" % [target.display_name, p]

@@ -122,6 +122,10 @@ func play_event(event: Dictionary) -> void:
 		await play(event["result"], event["skill_a"], event["skill_b"])
 	else:
 		await play(event["result"], event["skill"], null)
+	if lados[0].is_down():
+		fighter_a.show_down(0)
+	if lados[1].is_down():
+		fighter_b.show_down(0)
 
 
 func _unhandled_input(event: InputEvent) -> void:

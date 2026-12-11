@@ -136,7 +136,4 @@ func revive() -> void:
 
 func bind(c: Combatant) -> void:
 	name_label.text = c.display_name
-	if c.is_down():
-		show_down(0)
-	else:
-		revive()
+	revive()
