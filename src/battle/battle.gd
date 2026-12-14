@@ -168,3 +168,9 @@ func plan_enemies() -> void:
             if action != null:
                 plan(action)       
 
+
+func action_of(c: Combatant) -> Action:
+    for a in actions:
+        if a.actor == c:
+            return a
+    return null

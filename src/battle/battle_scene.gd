@@ -24,7 +24,7 @@ func _ready() -> void:
 	battle = Battle.new([ben, tzizah]as Array[Combatant], [sombra1, sombra2]as Array[Combatant])
 	battle.rng.randomize()
 	refresh()
-	start_turn()
+	_start_round()
 
 
 func refresh() -> void:
@@ -39,6 +39,9 @@ func refresh() -> void:
 	for c in battle.enemies:
 		var l := Label.new()
 		l.text = status_text(c)
+		var acao := battle.action_of(c)
+		if acao != null:
+			l.text += "  -> %s  em %s" % [acao.skill.display_name, acao.target.display_name]
 		enemy_list.add_child(l)
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	field_label.text = "Luz do campo: %d" % battle.field.light
@@ -51,7 +54,6 @@ func _clear(box: Node) -> void:
 
 func _run_round() -> void:
 	info_label.text = "Rodada %d" % battle.round_number
-	battle.plan_enemies()
 	var events := battle.resolve_round()
 	for e in events:
 		await clash_stage.play_event(e)
@@ -63,9 +65,9 @@ func _run_round() -> void:
 	elif st == Battle.State.LOST:
 		info_label.text = Battle.DEFEAT_LINE
 		await get_tree().create_timer(2).timeout
-		start_turn()
+		_start_round()
 	else:
-		start_turn()
+		_start_round()
 
 
 func start_turn() -> void:
@@ -86,17 +88,25 @@ func start_turn() -> void:
 func _on_skill(ally: Combatant, skill: SkillData) -> void:
 	_clear(target_bar)
 	for e in battle.enemies:
+		var acao := battle.action_of(e)
+		if acao == null:
+			continue
 		if e.is_down():
 			continue
 		var b := Button.new()
-		b.text = target_text(skill, e)
-		b.pressed.connect(_on_target.bind(ally, skill, e))
+		b.text = target_text(skill, e) + ": " + acao.skill.display_name
+		b.pressed.connect(_on_target.bind(ally, skill, acao))
 		target_bar.add_child(b)
 
 
+func _on_target(ally: Combatant, skill: SkillData, inimiga: Action) -> void:
+	battle.plan(Action.aim(ally, skill, inimiga))
+	start_turn()
 
-func _on_target(ally: Combatant, skill: SkillData, target: Combatant) -> void:
-	battle.plan(Action.make(ally, skill, target))
+
+func _start_round()  -> void:
+	battle.plan_enemies()
+	refresh()
 	start_turn()
 
 
