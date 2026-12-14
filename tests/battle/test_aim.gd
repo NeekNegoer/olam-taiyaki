@@ -42,7 +42,7 @@ func test_mirar_acao_que_mira_de_volta_e_confronto():
 	var inimiga := Action.make(s.gig, s.gig.skills[0], s.ben)
 	s.b.plan(inimiga)
 	s.b.plan(Action.aim(s.ben, s.ben.skills[0], inimiga))
-	var ev := s.b.resolve_round()
+	var ev: Array = s.b.resolve_round()
 	assert_eq(ev.size(), 1)
 	assert_eq(ev[0]["kind"], "clash")
 
@@ -52,7 +52,7 @@ func test_mirar_acao_que_mira_outro_e_golpe():
 	var inimiga := Action.make(s.gig, s.braco.skills[0], s.tzizah)
 	s.b.plan(inimiga)
 	s.b.plan(Action.aim(s.ben, s.ben.skills[0], inimiga))
-	var ev := s.b.resolve_round()
+	var ev: Array = s.b.resolve_round()
 	assert_eq(ev.size(), 2)
 	assert_eq(ev[1]["kind"], "hit")
 	assert_eq(ev[1]["actor"], s.ben)
@@ -73,7 +73,7 @@ func test_evento_diz_a_parte_atingida():
 	var inimiga := Action.make(s.gig, s.braco.skills[0], s.tzizah)
 	s.b.plan(inimiga)
 	s.b.plan(Action.aim(s.ben, s.ben.skills[0], inimiga))
-	var ev := s.b.resolve_round()
+	var ev: Array = s.b.resolve_round()
 	assert_eq(ev[1]["target_part"], s.braco)
 
 

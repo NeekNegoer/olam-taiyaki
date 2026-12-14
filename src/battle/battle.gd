@@ -52,17 +52,26 @@ func state() -> State:
     return State.ONGOING
 
 func _counter_of(a: Action) -> Action:
+    if a.target_action != null:
+        if a.target_action.target == a.actor:
+            return a.target_action
+        else:
+            return null
     for b in actions:
         if b.actor == a.target and b.target == a.actor:
             return b
     return null
 
 
-func _apply(skill: SkillData, r: ClashResult, target: Combatant) -> int:
+
+func _apply(skill: SkillData, r: ClashResult, target: Combatant, part: BodyPart = null) -> int:
     var total := 0
     for h in r.hits:
         var damage := Damage.final(h, skill, target)
-        target.take_damage(damage)
+        if part != null and not part.is_destroyed():
+            part.take_damage(damage)
+        else:
+            target.take_damage(damage)
         total += damage
     target.on_hit(skill)
     field.on_skill(skill)
@@ -71,14 +80,18 @@ func _apply(skill: SkillData, r: ClashResult, target: Combatant) -> int:
 
 func _hit(a: Action) -> Dictionary:
     var r := Clash.unopposed(a.skill, field.light_for(a.actor), rng)
-    var dmg := _apply(a.skill, r, a.target)
+    var parte: BodyPart = null
+    if a.target_action != null:
+        parte = a.target.part_of(a.target_action.skill)
+    var dmg := _apply(a.skill, r, a.target, parte)
     return {
         "kind": "hit",
         "actor": a.actor,
         "target": a.target,
         "skill": a.skill,
         "result": r,
-        "damage": dmg
+        "damage": dmg,
+        "target_part": parte
     }
 
 
@@ -88,7 +101,8 @@ func _clash(a: Action, b: Action) -> Dictionary:
     var lose: Action = b if r.winner == 0 else a
     win.actor.on_clash_won()
     lose.actor.on_clash_lost()
-    var dmg := _apply(win.skill, r, lose.actor)
+    var parte := lose.actor.part_of(lose.skill)
+    var dmg := _apply(win.skill, r, lose.actor, parte)
     return {
         "kind": "clash",
         "actor": win.actor,
@@ -96,7 +110,8 @@ func _clash(a: Action, b: Action) -> Dictionary:
         "skill_a": a.skill,
         "skill_b": b.skill,
         "result": r,
-        "damage": dmg
+        "damage": dmg,
+        "target_part": parte
     }
 
 

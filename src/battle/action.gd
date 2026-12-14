@@ -4,6 +4,7 @@ extends RefCounted
 var actor: Combatant
 var skill: SkillData
 var target: Combatant
+var target_action: Action = null
 
 
 static func make(p_actor: Combatant, p_skill: SkillData, p_target: Combatant) -> Action:
@@ -11,4 +12,14 @@ static func make(p_actor: Combatant, p_skill: SkillData, p_target: Combatant) ->
 	a.actor = p_actor
 	a.skill = p_skill
 	a.target = p_target
+	return a
+
+
+
+static func aim(p_actor: Combatant, p_skill: SkillData, p_target_action: Action) -> Action:
+	var a := Action.new()
+	a.actor = p_actor
+	a.skill = p_skill
+	a.target_action = p_target_action
+	a.target = p_target_action.actor
 	return a

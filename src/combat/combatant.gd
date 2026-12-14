@@ -119,3 +119,9 @@ func usable_skills() -> Array[SkillData]:
 			lista.append_array(p.skills)
 	return lista
 
+
+func part_of(skill) -> BodyPart:
+	for p in parts:
+		if skill in p.skills:
+			return p
+	return null
