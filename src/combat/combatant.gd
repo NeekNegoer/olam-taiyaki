@@ -22,6 +22,7 @@ var dark: bool = false
 var resistir_unlocked: bool = false
 var skills: Array[SkillData]
 var resist : Dictionary = {}
+var parts: Array[BodyPart] = []
 
 func _init(p_name: String, p_max_vigor: int, p_skills: Array[SkillData] = []) -> void:
 	display_name = p_name
@@ -33,7 +34,12 @@ func add_light(amount: int) -> void:
 	light = clampi(light + amount, Sparks.LIGHT_MIN, Sparks.LIGHT_MAX)
 
 func take_damage(amount: int) -> void:
-	vigor = maxi(vigor - amount, 0)
+	var minimo = 0
+	for p in parts:
+		if not p.is_destroyed():
+			minimo = 1
+			break
+	vigor = maxi(vigor - amount, minimo)
 
 func is_down() -> bool:
 	return vigor == 0
@@ -54,6 +60,8 @@ func gain(amount: int) -> void:
 
 
 func reset() -> void:
+	for p in parts:
+		p.vigor = p.max_vigor
 	vigor = max_vigor
 	light = 0
 
@@ -98,3 +106,16 @@ func damage_mult(p: Virtue.Pair) -> float:
 	if is_escurecido() and tier > Resistance.Tier.NORMAL:
 		tier = Resistance.Tier.WEAK
 	return Resistance.MULT[tier]
+
+
+func add_part(p: BodyPart) -> void:
+	parts.append(p)
+
+
+func usable_skills() -> Array[SkillData]:
+	var lista := skills.duplicate()
+	for p in parts:
+		if not p.is_destroyed():
+			lista.append_array(p.skills)
+	return lista
+
