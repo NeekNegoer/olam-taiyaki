@@ -11,7 +11,7 @@ var actions: Array[Action] = []
 var round_number: int = 1
 var standalone: bool = true
 
-const DEFEAT_LINE := "Não... Não foi assim..."
+const DEFEAT_LINE := "No... That is not how it happened..."
 
 
 func _init(p_allies: Array[Combatant], p_enemies: Array[Combatant]) -> void:

@@ -34,7 +34,7 @@ func _ready() -> void:
 func atualizar_chance(_valor: float = 0) -> void:
 	ler_skills()
 	var chance := ClashOdds.win_chance(skill_a, int(light_a.value), skill_b, int(light_b.value))
-	chance_label.text = "Chance de vencer: %d%%" % roundi(chance * 100)
+	chance_label.text = "Win chance: %d%%" % roundi(chance * 100)
 
 
 func confrontar() -> void:
@@ -62,7 +62,7 @@ func confrontar() -> void:
 		
 	var nome_vencedor = "A" if resultado.winner == 0 else "B"
 	log_label.append_text("\nVencedor: %s\n" % nome_vencedor)
-	log_label.append_text("Golpes: %s" % str(resultado.hits))
+	log_label.append_text("Hits: %s" % str(resultado.hits))
 
 	clash_button.disabled = true
 	await stage.play(resultado, skill_a, skill_b)

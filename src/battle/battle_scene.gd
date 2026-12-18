@@ -14,9 +14,9 @@ var battle: Battle
 
 func _ready() -> void:
 	var corte := SkillData.make(&"corte_rapido", 6, 3, 8, SkillData.Stone.RED)
-	corte.display_name = "Corte Rápido"
+	corte.display_name = "Quick Slash"
 	var tentar := SkillData.make(&"tentar", 20, 3, -8, SkillData.Stone.BLACK)
-	tentar.display_name = "Tentar"
+	tentar.display_name = "Tempt"
 	var ben := Combatant.new("Ben", 60, [corte]as Array[SkillData])
 	var tzizah := Combatant.new("Tzizah", 60, [corte]as Array[SkillData])
 	var sombra1 := Combatant.new("Sombra", 60, [tentar]as Array[SkillData])
@@ -41,10 +41,10 @@ func refresh() -> void:
 		l.text = status_text(c)
 		var acao := battle.action_of(c)
 		if acao != null:
-			l.text += "  -> %s  em %s" % [acao.skill.display_name, acao.target.display_name]
+			l.text += "  -> %s  on %s" % [acao.skill.display_name, acao.target.display_name]
 		enemy_list.add_child(l)
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	field_label.text = "Luz do campo: %d" % battle.field.light
+	field_label.text = "Field Light: %d" % battle.field.light
 
 
 func _clear(box: Node) -> void:
@@ -53,7 +53,7 @@ func _clear(box: Node) -> void:
 
 
 func _run_round() -> void:
-	info_label.text = "Rodada %d" % battle.round_number
+	info_label.text = "Round %d" % battle.round_number
 	var events := battle.resolve_round()
 	for e in events:
 		await clash_stage.play_event(e)
@@ -61,7 +61,7 @@ func _run_round() -> void:
 	var st := battle.finish()
 	refresh()
 	if st == Battle.State.WON:
-		info_label.text = "Vitória!"
+		info_label.text = "Victory!"
 	elif st == Battle.State.LOST:
 		info_label.text = Battle.DEFEAT_LINE
 		await get_tree().create_timer(2).timeout
@@ -77,7 +77,7 @@ func start_turn() -> void:
 	if ally == null:
 		_run_round()
 		return
-	info_label.text = "Vez de %s" % ally.display_name
+	info_label.text = "%s's turn" % ally.display_name
 	for s in ally.skills:
 		var b := Button.new()
 		b.text = s.display_name
@@ -111,9 +111,9 @@ func _start_round()  -> void:
 
 
 static func status_text(c: Combatant) -> String:
-	var texto := "%s  Vigor %d/%d  Luz %d" % [c.display_name, c.vigor, c.max_vigor, c.light]
+	var texto := "%s  Vigor %d/%d  Light %d" % [c.display_name, c.vigor, c.max_vigor, c.light]
 	if c.is_down():
-		texto += "  (Apagado)"
+		texto += "  (Extinguished)"
 	return texto
 
 
