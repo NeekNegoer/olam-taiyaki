@@ -8,6 +8,9 @@ extends Control
 @onready var info_label: Label = %InfoLabel
 @onready var skill_bar: HBoxContainer = %SkillBar
 @onready var target_bar: HBoxContainer = %TargetBar
+@onready var how_to_play: PanelContainer = %HowToPlay
+@onready var help_button: Button = %HelpButton
+@onready var startbutton: Button = %StartButton
 
 var battle: Battle
 
@@ -25,6 +28,17 @@ func _ready() -> void:
 	battle.rng.randomize()
 	refresh()
 	_start_round()
+	how_to_play.visible = true
+	help_button.pressed.connect(_on_help_pressed)
+	startbutton.pressed.connect(_on_start_pressed)
+
+
+func _on_help_pressed() -> void:
+	how_to_play.visible = true
+
+
+func _on_start_pressed() -> void:
+	how_to_play.visible = false
 
 
 func refresh() -> void:

@@ -80,3 +80,71 @@ offset_top = -40.0
 offset_right = 20.0
 grow_horizontal = 2
 grow_vertical = 0
+
+[node name="HowToPlay" type="PanelContainer" parent="UI" unique_id=1018238353]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(700, 460)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="UI/HowToPlay" unique_id=1012328482]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/HowToPlay/MarginContainer" unique_id=467633654]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="UI/HowToPlay/MarginContainer/VBoxContainer" unique_id=1705595693]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "How to Play"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Body" type="Label" parent="UI/HowToPlay/MarginContainer/VBoxContainer" unique_id=142050207]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Your party (left) fights the shadows (right). Each round, everyone picks one skill.
+
+1. Choose a skill on the bottom bar, then click the enemy action you want to attack.
+   You can see what each enemy is going to do before you choose.
+2. If that enemy is attacking you back, it's a CLASH: both skills roll their sparks.
+   Each lit spark adds power. The higher power wins, and the loser loses a spark.
+   Whoever runs out of sparks first loses the clash and takes the hit.
+3. If the enemy is aiming at someone else, your attack is a one-sided hit.
+
+Light (from -30 to +30) changes the chance of each spark lighting up.
+Losing clashes lowers your Light. Vigor is your energy: at 0 you are Extinguished.
+
+Win by extinguishing every shadow."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="StartButton" type="Button" parent="UI/HowToPlay/MarginContainer/VBoxContainer" unique_id=1931333328]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Start"
+
+[node name="HelpButton" type="Button" parent="UI" unique_id=1515188064]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 48)
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -16.0
+offset_bottom = 31.0
+grow_horizontal = 0
+text = "?"
