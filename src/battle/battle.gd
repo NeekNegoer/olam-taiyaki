@@ -27,6 +27,10 @@ func plan(action: Action) -> bool:
     if has_planned(action.actor):
         return false
     actions.append(action)
+    if action.target_action != null and action.target_action.target_action == null:
+        var inimiga := action.target_action
+        inimiga.target = action.actor
+        inimiga.target_action = action
     return true
 
 

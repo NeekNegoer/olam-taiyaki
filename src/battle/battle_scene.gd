@@ -70,7 +70,7 @@ func _run_round() -> void:
 	info_label.text = "Round %d" % battle.round_number
 	var events := battle.resolve_round()
 	for e in events:
-		await clash_stage.play_event(e)
+		await clash_stage.play_event(e, battle.allies)
 		refresh()
 	var st := battle.finish()
 	refresh()

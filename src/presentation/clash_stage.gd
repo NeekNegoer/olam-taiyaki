@@ -114,8 +114,14 @@ static func sides(event: Dictionary) -> Array[Combatant]:
 		return [b, a]
 	return [a, b]
 
-func play_event(event: Dictionary) -> void:
+func play_event(event: Dictionary, allies: Array[Combatant]) -> void:
 	var lados := sides(event)
+	var troca := false
+	if not (lados[0] in allies):
+		var tmp := fighter_a
+		fighter_a = fighter_b
+		fighter_b = tmp
+		troca = true
 	fighter_a.bind(lados[0])
 	fighter_b.bind(lados[1])
 	if event["kind"] == "clash":
@@ -126,6 +132,11 @@ func play_event(event: Dictionary) -> void:
 		fighter_a.show_down(0)
 	if lados[1].is_down():
 		fighter_b.show_down(0)
+	if troca:
+		var tmp := fighter_a
+		fighter_a = fighter_b
+		fighter_b = tmp
+	
 
 
 func _unhandled_input(event: InputEvent) -> void:
