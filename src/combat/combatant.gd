@@ -23,6 +23,7 @@ var resistir_unlocked: bool = false
 var skills: Array[SkillData]
 var resist : Dictionary = {}
 var parts: Array[BodyPart] = []
+var frames: SpriteFrames = null
 
 func _init(p_name: String, p_max_vigor: int, p_skills: Array[SkillData] = []) -> void:
 	display_name = p_name

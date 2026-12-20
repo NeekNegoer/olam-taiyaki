@@ -126,7 +126,8 @@ text = "Your party (left) fights the shadows (right). Each round, everyone picks
 2. If that enemy is attacking you back, it's a CLASH: both skills roll their sparks.
    Each lit spark adds power. The higher power wins, and the loser loses a spark.
    Whoever runs out of sparks first loses the clash and takes the hit.
-3. If the enemy is aiming at someone else, your attack is a one-sided hit.
+
+3. Attacking an enemy action always intercepts it: it turns to you and you clash. If two allies pick the same action, only the first one clashes.
 
 Light (from -30 to +30) changes the chance of each spark lighting up.
 Losing clashes lowers your Light. Vigor is your energy: at 0 you are Extinguished.

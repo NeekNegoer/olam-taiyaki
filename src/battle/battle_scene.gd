@@ -21,6 +21,7 @@ func _ready() -> void:
 	var tentar := SkillData.make(&"tentar", 20, 3, -8, SkillData.Stone.BLACK)
 	tentar.display_name = "Tempt"
 	var ben := Combatant.new("Ben", 60, [corte]as Array[SkillData])
+	ben.frames = preload("res://assets/art/combat/characters/Ben/ben_frames.tres")
 	var tzizah := Combatant.new("Tzizah", 60, [corte]as Array[SkillData])
 	var sombra1 := Combatant.new("Sombra", 60, [tentar]as Array[SkillData])
 	var sombra2 := Combatant.new("Sombra 2", 60, [tentar]as Array[SkillData])
@@ -31,6 +32,8 @@ func _ready() -> void:
 	how_to_play.visible = true
 	help_button.pressed.connect(_on_help_pressed)
 	startbutton.pressed.connect(_on_start_pressed)
+	clash_stage.fighter_a.bind(ben)
+	clash_stage.fighter_b.bind(sombra1)
 
 
 func _on_help_pressed() -> void:
@@ -115,6 +118,7 @@ func _on_skill(ally: Combatant, skill: SkillData) -> void:
 
 func _on_target(ally: Combatant, skill: SkillData, inimiga: Action) -> void:
 	battle.plan(Action.aim(ally, skill, inimiga))
+	refresh()
 	start_turn()
 
 

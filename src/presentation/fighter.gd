@@ -136,4 +136,8 @@ func revive() -> void:
 
 func bind(c: Combatant) -> void:
 	name_label.text = c.display_name
+	body.sprite_frames = c.frames
+	if c.frames != null:
+		body.sprite_frames = c.frames
+	hide_power()
 	revive()
