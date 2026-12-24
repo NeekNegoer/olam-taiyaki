@@ -24,6 +24,34 @@ var skills: Array[SkillData]
 var resist : Dictionary = {}
 var parts: Array[BodyPart] = []
 var frames: SpriteFrames = null
+var identity: IdentityData = null
+var level: int = 1
+
+
+static func from_identity(p_identity: IdentityData, p_level: int = 1) -> Combatant:
+	var copias : Array[SkillData] = []
+	for s in p_identity.skills:
+		copias.append(s.duplicate(true))
+	var c := Combatant.new(p_identity.display_name, p_identity.max_vigor, copias)
+	c.resist = p_identity.resist.duplicate()
+	c.frames = p_identity.frames
+	c.identity = p_identity
+	var alvo := mini(p_level, p_identity.max_level())
+	c.level = alvo
+	for n in range(alvo - 1):
+		var lv :=  p_identity.levels[n]
+		c.max_vigor += lv.vigor
+		c.vigor = c.max_vigor
+		if lv.skill_id != &"":
+			for s in c.skills:
+				if s.id == lv.skill_id:
+					s.base_power += lv.base_power
+					s.spark_bonus += lv.spark_bonus
+					if lv.new_spark != null:
+						s.spark_data.append(lv.new_spark.duplicate(true))
+	return c
+
+
 
 func _init(p_name: String, p_max_vigor: int, p_skills: Array[SkillData] = []) -> void:
 	display_name = p_name
