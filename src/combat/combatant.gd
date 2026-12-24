@@ -22,6 +22,7 @@ var dark: bool = false
 var resistir_unlocked: bool = false
 var skills: Array[SkillData]
 var resist : Dictionary = {}
+var type_resist : Dictionary = {}
 var parts: Array[BodyPart] = []
 var frames: SpriteFrames = null
 var identity: IdentityData = null
@@ -34,6 +35,7 @@ static func from_identity(p_identity: IdentityData, p_level: int = 1) -> Combata
 		copias.append(s.duplicate(true))
 	var c := Combatant.new(p_identity.display_name, p_identity.max_vigor, copias)
 	c.resist = p_identity.resist.duplicate()
+	c.type_resist = p_identity.type_resist.duplicate()
 	c.frames = p_identity.frames
 	c.identity = p_identity
 	var alvo := mini(p_level, p_identity.max_level())
@@ -154,3 +156,10 @@ func part_of(skill) -> BodyPart:
 		if skill in p.skills:
 			return p
 	return null
+
+
+func type_mult(t: SparkData.DamageType) -> float:
+	var tier = type_resist.get(t, Resistance.Tier.NORMAL)
+	if is_escurecido() and tier > Resistance.Tier.NORMAL:
+		tier = Resistance.Tier.WEAK
+	return Resistance.MULT[tier]

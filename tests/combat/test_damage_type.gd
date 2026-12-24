@@ -69,3 +69,31 @@ func test_from_identity_copia_type_resist():
 	assert_eq(a.type_mult(SparkData.DamageType.PIERCE), 1.5)
 	a.type_resist[SparkData.DamageType.PIERCE] = Resistance.Tier.IMMUNE
 	assert_eq(id.type_resist[SparkData.DamageType.PIERCE], Resistance.Tier.WEAK, "a ficha não muda")
+
+
+# Passo 5: a porcentagem na tela usa a média de todas as faíscas.
+func test_preview_sem_resistencia_de_tipo_continua_igual():
+	var alvo := Combatant.new("Alvo", 50)
+	alvo.resist = {Virtue.Pair.CHARITY: Resistance.Tier.WEAK}
+	assert_eq(Damage.preview_percent(_skill([SparkData.DamageType.SLASH, SparkData.DamageType.SLASH]), alvo), 50)
+
+
+func test_preview_faz_a_media_das_faiscas():
+	var alvo := Combatant.new("Alvo", 50)
+	alvo.type_resist = {SparkData.DamageType.PIERCE: Resistance.Tier.WEAK}
+	# 1 perfurante (x1.5) e 1 cortante (x1.0): média x1.25
+	var s := _skill([SparkData.DamageType.PIERCE, SparkData.DamageType.SLASH])
+	assert_eq(Damage.preview_percent(s, alvo), 25)
+
+
+func test_preview_multiplica_par_e_tipo():
+	var alvo := Combatant.new("Alvo", 50)
+	alvo.resist = {Virtue.Pair.CHARITY: Resistance.Tier.WEAK}
+	alvo.type_resist = {SparkData.DamageType.BLUNT: Resistance.Tier.RESISTANT}
+	assert_eq(Damage.preview_percent(_skill([SparkData.DamageType.BLUNT]), alvo), -25, "1.5 x 0.5 = 0.75")
+
+
+func test_preview_de_habilidade_sem_faiscas_nao_quebra():
+	var alvo := Combatant.new("Alvo", 50)
+	var s := SkillData.new()
+	assert_eq(Damage.preview_percent(s, alvo), 0)
