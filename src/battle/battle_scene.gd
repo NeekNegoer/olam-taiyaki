@@ -16,15 +16,11 @@ var battle: Battle
 
 
 func _ready() -> void:
-	var corte := SkillData.make(&"corte_rapido", 6, 3, 8, SkillData.Stone.RED)
-	corte.display_name = "Quick Slash"
-	var tentar := SkillData.make(&"tentar", 20, 3, -8, SkillData.Stone.BLACK)
-	tentar.display_name = "Tempt"
-	var ben := Combatant.new("Ben", 60, [corte]as Array[SkillData])
-	ben.frames = preload("res://assets/art/combat/characters/Ben/ben_frames.tres")
-	var tzizah := Combatant.new("Tzizah", 60, [corte]as Array[SkillData])
-	var sombra1 := Combatant.new("Sombra", 60, [tentar]as Array[SkillData])
-	var sombra2 := Combatant.new("Sombra 2", 60, [tentar]as Array[SkillData])
+	var ben := Combatant.from_identity(preload("res://data/identities/ben_aprendiz.tres"))
+	var tzizah := Combatant.from_identity(preload("res://data/identities/tzizah_base.tres"))
+	var sombra1 := Combatant.from_identity(preload("res://data/identities/sombra.tres"))
+	var sombra2 := Combatant.from_identity(preload("res://data/identities/sombra.tres"))
+	sombra2.display_name = "Shadow"
 	battle = Battle.new([ben, tzizah]as Array[Combatant], [sombra1, sombra2]as Array[Combatant])
 	battle.rng.randomize()
 	refresh()

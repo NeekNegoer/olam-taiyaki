@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="IdentityData" format=3 uid="uid://r17y2a0dqpri"]
+
+[ext_resource type="Script" uid="uid://bk3otph2ggwdf" path="res://src/combat/level_up_data.gd" id="1_ynb7i"]
+[ext_resource type="Script" uid="uid://5usuv7celrcw" path="res://src/combat/identity_data.gd" id="2_1gu6l"]
+[ext_resource type="Script" uid="uid://cxtgpmhavo7ao" path="res://src/combat/skill_data.gd" id="3_emcnw"]
+[ext_resource type="Resource" uid="uid://sd0tbdq6q2fq" path="res://data/skills/corte_rapido.tres" id="4_1gu6l"]
+
+[resource]
+script = ExtResource("2_1gu6l")
+skills = Array[ExtResource("3_emcnw")]([ExtResource("4_1gu6l")])
+metadata/_custom_type_script = "uid://5usuv7celrcw"

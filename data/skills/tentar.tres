@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="SkillData" format=3 uid="uid://b4xxiqxb57nya"]
+
+[ext_resource type="Script" uid="uid://cxtgpmhavo7ao" path="res://src/combat/skill_data.gd" id="1_4pmkv"]
+[ext_resource type="Script" uid="uid://dmljxyc46d0jt" path="res://src/combat/spark_data.gd" id="2_6apow"]
+[ext_resource type="Script" uid="uid://blif01qsg5rga" path="res://src/combat/effect_data.gd" id="3_6apow"]
+
+[sub_resource type="Resource" id="Resource_7utaq"]
+script = ExtResource("2_6apow")
+metadata/_custom_type_script = "uid://dmljxyc46d0jt"
+
+[sub_resource type="Resource" id="Resource_tfsg7"]
+script = ExtResource("2_6apow")
+metadata/_custom_type_script = "uid://dmljxyc46d0jt"
+
+[sub_resource type="Resource" id="Resource_qsig0"]
+script = ExtResource("2_6apow")
+metadata/_custom_type_script = "uid://dmljxyc46d0jt"
+
+[resource]
+script = ExtResource("1_4pmkv")
+id = &"tentar"
+display_name = "Tempt"
+base_power = 20
+spark_bonus = -8
+stone = 3
+spark_data = Array[ExtResource("2_6apow")]([SubResource("Resource_7utaq"), SubResource("Resource_tfsg7"), SubResource("Resource_qsig0")])
+metadata/_custom_type_script = "uid://cxtgpmhavo7ao"

@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="SkillData" format=3 uid="uid://sd0tbdq6q2fq"]
+
+[ext_resource type="Script" uid="uid://cxtgpmhavo7ao" path="res://src/combat/skill_data.gd" id="1_aawo7"]
+[ext_resource type="Script" uid="uid://dmljxyc46d0jt" path="res://src/combat/spark_data.gd" id="2_miwf1"]
+[ext_resource type="Script" uid="uid://blif01qsg5rga" path="res://src/combat/effect_data.gd" id="3_miwf1"]
+
+[sub_resource type="Resource" id="Resource_8kkbd"]
+script = ExtResource("2_miwf1")
+metadata/_custom_type_script = "uid://dmljxyc46d0jt"
+
+[sub_resource type="Resource" id="Resource_8t5od"]
+script = ExtResource("2_miwf1")
+metadata/_custom_type_script = "uid://dmljxyc46d0jt"
+
+[sub_resource type="Resource" id="Resource_5f0ph"]
+script = ExtResource("2_miwf1")
+metadata/_custom_type_script = "uid://dmljxyc46d0jt"
+
+[resource]
+script = ExtResource("1_aawo7")
+id = &"corte_rapido"
+display_name = "Quick Slash"
+base_power = 6
+spark_bonus = 8
+spark_data = Array[ExtResource("2_miwf1")]([SubResource("Resource_8kkbd"), SubResource("Resource_8t5od"), SubResource("Resource_5f0ph")])
+metadata/_custom_type_script = "uid://cxtgpmhavo7ao"

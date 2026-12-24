@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="IdentityData" format=3 uid="uid://cw2y7edn4lxpv"]
+
+[ext_resource type="Script" uid="uid://bk3otph2ggwdf" path="res://src/combat/level_up_data.gd" id="1_aclso"]
+[ext_resource type="SpriteFrames" uid="uid://b75c80h6nsaer" path="res://assets/art/combat/characters/Ben/ben_frames.tres" id="1_dljg8"]
+[ext_resource type="Script" uid="uid://5usuv7celrcw" path="res://src/combat/identity_data.gd" id="2_ynd77"]
+[ext_resource type="Script" uid="uid://cxtgpmhavo7ao" path="res://src/combat/skill_data.gd" id="3_6kqby"]
+[ext_resource type="Resource" uid="uid://sd0tbdq6q2fq" path="res://data/skills/corte_rapido.tres" id="5_6kqby"]
+
+[resource]
+script = ExtResource("2_ynd77")
+id = &"ben_aprendiz"
+display_name = "Ben"
+character = &"ben"
+max_vigor = 60
+frames = ExtResource("1_dljg8")
+skills = Array[ExtResource("3_6kqby")]([ExtResource("5_6kqby")])
+metadata/_custom_type_script = "uid://5usuv7celrcw"
