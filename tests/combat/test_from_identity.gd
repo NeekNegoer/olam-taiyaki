@@ -100,3 +100,17 @@ func test_dois_personagens_da_mesma_ficha_sao_independentes():
 	assert_eq(_skill(b, &"cortar").base_power, 4)
 	assert_eq(_skill(b, &"cortar").spark_at(0).damage_type, SparkData.DamageType.SLASH)
 	assert_eq(b.resist["teste"], 1)
+
+
+func test_habilidade_de_arquivo_compartilhado_nao_muda_com_o_nivel():
+	# A habilidade vem de um .tres separado (como data/skills/corte_rapido.tres)
+	# e é usada por mais de uma identidade. Subir de nível não pode mudar ela.
+	var caminho := "user://teste_skill_compartilhada.tres"
+	ResourceSaver.save(SkillData.make(&"cortar", 4, 2, 3, SkillData.Stone.RED), caminho)
+	var compartilhada: SkillData = load(caminho)
+	var id := _ficha()
+	id.skills = [compartilhada]
+	Combatant.from_identity(id, 3)
+	assert_eq(compartilhada.base_power, 4, "o arquivo compartilhado não pode ganhar o bônus do nível")
+	assert_eq(compartilhada.sparks, 2)
+	DirAccess.remove_absolute(caminho)

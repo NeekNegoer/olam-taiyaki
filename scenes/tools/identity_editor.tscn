@@ -1,0 +1,111 @@
+[gd_scene format=3 uid="uid://bj65ssrt536my"]
+
+[ext_resource type="Script" uid="uid://kr2c3336msme" path="res://src/tools/identity_editor.gd" id="1_gtj2d"]
+
+[node name="IdentityEditor" type="Control" unique_id=2058939114]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_gtj2d")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=2026874369]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=295390592]
+layout_mode = 2
+
+[node name="Abrir" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=949899625]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Open"
+
+[node name="Novo" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1923155752]
+unique_name_in_owner = true
+layout_mode = 2
+text = "New"
+
+[node name="Salvar" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=672985468]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Save"
+
+[node name="FileLabel" type="Label" parent="VBoxContainer/HBoxContainer" unique_id=720304221]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="TabContainer" type="TabContainer" parent="VBoxContainer" unique_id=117456130]
+layout_mode = 2
+size_flags_vertical = 3
+current_tab = 0
+
+[node name="Dados" type="VBoxContainer" parent="VBoxContainer/TabContainer" unique_id=242211373]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="GridContainer" type="GridContainer" parent="VBoxContainer/TabContainer/Dados" unique_id=451475125]
+layout_mode = 2
+columns = 2
+
+[node name="Id" type="Label" parent="VBoxContainer/TabContainer/Dados/GridContainer" unique_id=1531152741]
+layout_mode = 2
+text = "Id"
+
+[node name="IdEdit" type="LineEdit" parent="VBoxContainer/TabContainer/Dados/GridContainer" unique_id=872558724]
+unique_name_in_owner = true
+layout_mode = 2
+expand_to_text_length = true
+
+[node name="Nome" type="Label" parent="VBoxContainer/TabContainer/Dados/GridContainer" unique_id=1353387454]
+layout_mode = 2
+text = "Name"
+
+[node name="NameEdit" type="LineEdit" parent="VBoxContainer/TabContainer/Dados/GridContainer" unique_id=1222664997]
+unique_name_in_owner = true
+layout_mode = 2
+expand_to_text_length = true
+
+[node name="Personagem" type="Label" parent="VBoxContainer/TabContainer/Dados/GridContainer" unique_id=1187959557]
+layout_mode = 2
+text = "Character"
+
+[node name="CharacterEdit" type="LineEdit" parent="VBoxContainer/TabContainer/Dados/GridContainer" unique_id=842826294]
+unique_name_in_owner = true
+layout_mode = 2
+expand_to_text_length = true
+
+[node name="Vigor máximo" type="Label" parent="VBoxContainer/TabContainer/Dados/GridContainer" unique_id=128458166]
+layout_mode = 2
+text = "Max Vigor"
+
+[node name="VigorSpin" type="SpinBox" parent="VBoxContainer/TabContainer/Dados/GridContainer" unique_id=226716535]
+unique_name_in_owner = true
+layout_mode = 2
+max_value = 99999.0
+
+[node name="Habilidades" type="VBoxContainer" parent="VBoxContainer/TabContainer" unique_id=1712535482]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="Resistir" type="VBoxContainer" parent="VBoxContainer/TabContainer" unique_id=885116475]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 2
+
+[node name="Níveis" type="VBoxContainer" parent="VBoxContainer/TabContainer" unique_id=1783069540]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 3
+
+[node name="FileDialog" type="FileDialog" parent="." unique_id=1919266038]
+unique_name_in_owner = true
+root_subfolder = "data/identities"
+filters = PackedStringArray("*.tres")
