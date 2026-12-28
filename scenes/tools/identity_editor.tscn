@@ -42,6 +42,7 @@ unique_name_in_owner = true
 layout_mode = 2
 
 [node name="TabContainer" type="TabContainer" parent="VBoxContainer" unique_id=117456130]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 current_tab = 0
@@ -110,16 +111,6 @@ size_flags_vertical = 3
 
 [node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/TabContainer/Skills/HSplitContainer/Esquerda" unique_id=1789554106]
 layout_mode = 2
-
-[node name="AddSkill" type="Button" parent="VBoxContainer/TabContainer/Skills/HSplitContainer/Esquerda/HBoxContainer" unique_id=1141387924]
-unique_name_in_owner = true
-layout_mode = 2
-text = "+ New"
-
-[node name="SaveSkill" type="Button" parent="VBoxContainer/TabContainer/Skills/HSplitContainer/Esquerda/HBoxContainer" unique_id=1355921459]
-unique_name_in_owner = true
-layout_mode = 2
-text = "Remove"
 
 [node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer/TabContainer/Skills/HSplitContainer" unique_id=1456461170]
 layout_mode = 2
@@ -205,6 +196,7 @@ size_flags_horizontal = 3
 
 [node name="Dark" type="Label" parent="VBoxContainer/TabContainer/Skills/HSplitContainer/ScrollContainer/SkillPanel/GridContainer" unique_id=1335533703]
 layout_mode = 2
+text = "Dark?"
 
 [node name="DarkCheck" type="CheckBox" parent="VBoxContainer/TabContainer/Skills/HSplitContainer/ScrollContainer/SkillPanel/GridContainer" unique_id=1264975465]
 unique_name_in_owner = true
