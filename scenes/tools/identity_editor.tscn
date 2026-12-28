@@ -46,54 +46,190 @@ layout_mode = 2
 size_flags_vertical = 3
 current_tab = 0
 
-[node name="Dados" type="VBoxContainer" parent="VBoxContainer/TabContainer" unique_id=242211373]
+[node name="Identity" type="VBoxContainer" parent="VBoxContainer/TabContainer" unique_id=242211373]
 layout_mode = 2
 metadata/_tab_index = 0
 
-[node name="GridContainer" type="GridContainer" parent="VBoxContainer/TabContainer/Dados" unique_id=451475125]
+[node name="GridContainer" type="GridContainer" parent="VBoxContainer/TabContainer/Identity" unique_id=451475125]
 layout_mode = 2
 columns = 2
 
-[node name="Id" type="Label" parent="VBoxContainer/TabContainer/Dados/GridContainer" unique_id=1531152741]
+[node name="Id" type="Label" parent="VBoxContainer/TabContainer/Identity/GridContainer" unique_id=1531152741]
 layout_mode = 2
 text = "Id"
 
-[node name="IdEdit" type="LineEdit" parent="VBoxContainer/TabContainer/Dados/GridContainer" unique_id=872558724]
+[node name="IdEdit" type="LineEdit" parent="VBoxContainer/TabContainer/Identity/GridContainer" unique_id=872558724]
 unique_name_in_owner = true
 layout_mode = 2
 expand_to_text_length = true
 
-[node name="Nome" type="Label" parent="VBoxContainer/TabContainer/Dados/GridContainer" unique_id=1353387454]
+[node name="Nome" type="Label" parent="VBoxContainer/TabContainer/Identity/GridContainer" unique_id=1353387454]
 layout_mode = 2
 text = "Name"
 
-[node name="NameEdit" type="LineEdit" parent="VBoxContainer/TabContainer/Dados/GridContainer" unique_id=1222664997]
+[node name="NameEdit" type="LineEdit" parent="VBoxContainer/TabContainer/Identity/GridContainer" unique_id=1222664997]
 unique_name_in_owner = true
 layout_mode = 2
 expand_to_text_length = true
 
-[node name="Personagem" type="Label" parent="VBoxContainer/TabContainer/Dados/GridContainer" unique_id=1187959557]
+[node name="Personagem" type="Label" parent="VBoxContainer/TabContainer/Identity/GridContainer" unique_id=1187959557]
 layout_mode = 2
 text = "Character"
 
-[node name="CharacterEdit" type="LineEdit" parent="VBoxContainer/TabContainer/Dados/GridContainer" unique_id=842826294]
+[node name="CharacterEdit" type="LineEdit" parent="VBoxContainer/TabContainer/Identity/GridContainer" unique_id=842826294]
 unique_name_in_owner = true
 layout_mode = 2
 expand_to_text_length = true
 
-[node name="Vigor máximo" type="Label" parent="VBoxContainer/TabContainer/Dados/GridContainer" unique_id=128458166]
+[node name="Vigor máximo" type="Label" parent="VBoxContainer/TabContainer/Identity/GridContainer" unique_id=128458166]
 layout_mode = 2
 text = "Max Vigor"
 
-[node name="VigorSpin" type="SpinBox" parent="VBoxContainer/TabContainer/Dados/GridContainer" unique_id=226716535]
+[node name="VigorSpin" type="SpinBox" parent="VBoxContainer/TabContainer/Identity/GridContainer" unique_id=226716535]
 unique_name_in_owner = true
 layout_mode = 2
 max_value = 99999.0
 
-[node name="Habilidades" type="VBoxContainer" parent="VBoxContainer/TabContainer" unique_id=1712535482]
+[node name="Skills" type="VBoxContainer" parent="VBoxContainer/TabContainer" unique_id=1712535482]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 1
+
+[node name="HSplitContainer" type="HSplitContainer" parent="VBoxContainer/TabContainer/Skills" unique_id=1634517753]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Esquerda" type="VBoxContainer" parent="VBoxContainer/TabContainer/Skills/HSplitContainer" unique_id=1331342787]
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+
+[node name="SkillList" type="ItemList" parent="VBoxContainer/TabContainer/Skills/HSplitContainer/Esquerda" unique_id=1072474089]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/TabContainer/Skills/HSplitContainer/Esquerda" unique_id=1789554106]
+layout_mode = 2
+
+[node name="AddSkill" type="Button" parent="VBoxContainer/TabContainer/Skills/HSplitContainer/Esquerda/HBoxContainer" unique_id=1141387924]
+unique_name_in_owner = true
+layout_mode = 2
+text = "+ New"
+
+[node name="SaveSkill" type="Button" parent="VBoxContainer/TabContainer/Skills/HSplitContainer/Esquerda/HBoxContainer" unique_id=1355921459]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Remove"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer/TabContainer/Skills/HSplitContainer" unique_id=1456461170]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SkillPanel" type="VBoxContainer" parent="VBoxContainer/TabContainer/Skills/HSplitContainer/ScrollContainer" unique_id=960739340]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="GridContainer" type="GridContainer" parent="VBoxContainer/TabContainer/Skills/HSplitContainer/ScrollContainer/SkillPanel" unique_id=1286911903]
+layout_mode = 2
+columns = 2
+
+[node name="Id" type="Label" parent="VBoxContainer/TabContainer/Skills/HSplitContainer/ScrollContainer/SkillPanel/GridContainer" unique_id=1969296510]
+layout_mode = 2
+text = "Id"
+
+[node name="SkillIdEdit" type="LineEdit" parent="VBoxContainer/TabContainer/Skills/HSplitContainer/ScrollContainer/SkillPanel/GridContainer" unique_id=1842065865]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Name" type="Label" parent="VBoxContainer/TabContainer/Skills/HSplitContainer/ScrollContainer/SkillPanel/GridContainer" unique_id=1309639926]
+layout_mode = 2
+text = "Name"
+
+[node name="SkillNameEdit" type="LineEdit" parent="VBoxContainer/TabContainer/Skills/HSplitContainer/ScrollContainer/SkillPanel/GridContainer" unique_id=1145941282]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Description" type="Label" parent="VBoxContainer/TabContainer/Skills/HSplitContainer/ScrollContainer/SkillPanel/GridContainer" unique_id=1327462172]
+layout_mode = 2
+text = "Description"
+
+[node name="SkillDescEdit" type="TextEdit" parent="VBoxContainer/TabContainer/Skills/HSplitContainer/ScrollContainer/SkillPanel/GridContainer" unique_id=1721101857]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Description"
+
+[node name="BasePower" type="Label" parent="VBoxContainer/TabContainer/Skills/HSplitContainer/ScrollContainer/SkillPanel/GridContainer" unique_id=69196342]
+layout_mode = 2
+text = "Base Power"
+
+[node name="BasePowerSpin" type="SpinBox" parent="VBoxContainer/TabContainer/Skills/HSplitContainer/ScrollContainer/SkillPanel/GridContainer" unique_id=606915666]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = -999.0
+max_value = 999.0
+
+[node name="SparkBonus" type="Label" parent="VBoxContainer/TabContainer/Skills/HSplitContainer/ScrollContainer/SkillPanel/GridContainer" unique_id=2128364580]
+layout_mode = 2
+text = "Spark Bonus"
+
+[node name="SparkBonusSpin" type="SpinBox" parent="VBoxContainer/TabContainer/Skills/HSplitContainer/ScrollContainer/SkillPanel/GridContainer" unique_id=653745595]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = -999.0
+max_value = 999.0
+
+[node name="Stone" type="Label" parent="VBoxContainer/TabContainer/Skills/HSplitContainer/ScrollContainer/SkillPanel/GridContainer" unique_id=1239700257]
+layout_mode = 2
+text = "Stone"
+
+[node name="StoneOption" type="OptionButton" parent="VBoxContainer/TabContainer/Skills/HSplitContainer/ScrollContainer/SkillPanel/GridContainer" unique_id=617522722]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Pair" type="Label" parent="VBoxContainer/TabContainer/Skills/HSplitContainer/ScrollContainer/SkillPanel/GridContainer" unique_id=293588665]
+layout_mode = 2
+text = "Pair"
+
+[node name="PairOption" type="OptionButton" parent="VBoxContainer/TabContainer/Skills/HSplitContainer/ScrollContainer/SkillPanel/GridContainer" unique_id=122761306]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Dark" type="Label" parent="VBoxContainer/TabContainer/Skills/HSplitContainer/ScrollContainer/SkillPanel/GridContainer" unique_id=1335533703]
+layout_mode = 2
+
+[node name="DarkCheck" type="CheckBox" parent="VBoxContainer/TabContainer/Skills/HSplitContainer/ScrollContainer/SkillPanel/GridContainer" unique_id=1264975465]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Sparks" type="Label" parent="VBoxContainer/TabContainer/Skills/HSplitContainer/ScrollContainer/SkillPanel" unique_id=955419679]
+layout_mode = 2
+text = "Sparks"
+
+[node name="SparkRows" type="VBoxContainer" parent="VBoxContainer/TabContainer/Skills/HSplitContainer/ScrollContainer/SkillPanel" unique_id=1060356516]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/TabContainer/Skills/HSplitContainer/ScrollContainer/SkillPanel" unique_id=1713286431]
+layout_mode = 2
+
+[node name="AddSpark" type="Button" parent="VBoxContainer/TabContainer/Skills/HSplitContainer/ScrollContainer/SkillPanel/HBoxContainer" unique_id=725989881]
+unique_name_in_owner = true
+layout_mode = 2
+text = "+ Spark"
+
+[node name="RemoveSpark" type="Button" parent="VBoxContainer/TabContainer/Skills/HSplitContainer/ScrollContainer/SkillPanel/HBoxContainer" unique_id=2035235941]
+unique_name_in_owner = true
+layout_mode = 2
+text = "- Spark"
 
 [node name="Resistir" type="VBoxContainer" parent="VBoxContainer/TabContainer" unique_id=885116475]
 visible = false
@@ -104,6 +240,11 @@ metadata/_tab_index = 2
 visible = false
 layout_mode = 2
 metadata/_tab_index = 3
+
+[node name="Frames" type="VBoxContainer" parent="VBoxContainer/TabContainer" unique_id=576213698]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 4
 
 [node name="FileDialog" type="FileDialog" parent="." unique_id=1919266038]
 unique_name_in_owner = true
