@@ -6,16 +6,18 @@ const SPARK_SCENE := preload("res://scenes/combat/spark_view.tscn")
 const DOWN_COLOR := Color(0.35, 0.35, 0.4)
 const LIGHT_COLOR := Color(1.0, 0.85, 0.4)
 const SHADOW_COLOR := Color(0.7, 0.5, 1.0)
+const PLACEHOLDER := preload("res://assets/art/combat/characters/Ben/ben_frames.tres")
 
 @onready var body: AnimatedSprite2D = $Body
 @onready var name_label: Label = $NameLabel
 @onready var spark_row: Node2D = $SparkRow
 @onready var power_label: Label = $PowerLabel
-@export var frames: SpriteFrames
-
+@onready var intent_label: Label = $IntentLabel
 @onready var vigor_bar: ProgressBar = $VigorBar
 @onready var vigor_label: Label = $VigorBar/VigorLabel
 @onready var light_label: Label = $LightLabel
+
+@export var frames: SpriteFrames
 
 var home: Vector2
 var _power: int = 0
@@ -146,7 +148,13 @@ func bind(c: Combatant) -> void:
 	name_label.text = c.display_name
 	body.sprite_frames = c.frames
 	if c.frames != null:
-		body.sprite_frames = c.frames
+		body.modulate = Color.WHITE
+	else:
+		body.sprite_frames = PLACEHOLDER
+		if facing == -1:
+			body.modulate = Color(0.1, 0.1, 0.15)
+		else:
+			body.modulate = Color(0.5, 0.5, 0.6)
 	hide_power()
 	revive()
 	vigor_bar.max_value = c.max_vigor
@@ -174,3 +182,16 @@ func set_light(value: int) -> void:
 		light_label.modulate = SHADOW_COLOR
 	else:
 		light_label.modulate = Color.WHITE
+
+
+func show_intent(skill_name: String) -> void:
+	intent_label.text = skill_name
+	intent_label.visible = true
+
+
+func hide_intent() -> void:
+	intent_label.visible = false
+
+
+func arrow_point() -> Vector2:
+	return home + Vector2(45 * facing, -150)

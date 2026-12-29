@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://80cyr46viqoe"]
+
+[ext_resource type="Script" uid="uid://o6ns0pxhluhp" path="res://src/presentation/action_arrow.gd" id="1_siobm"]
+
+[node name="ActionArrow" type="Line2D" unique_id=196712025]
+width = 4.0
+joint_mode = 2
+begin_cap_mode = 2
+antialiased = true
+script = ExtResource("1_siobm")
+
+[node name="Head" type="Polygon2D" parent="." unique_id=1798933749]
+polygon = PackedVector2Array(8, 0, -14, -9, -14, 9)

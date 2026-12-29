@@ -3,7 +3,6 @@ extends Control
 
 @onready var clash_stage: ClashStage = $Stage
 @onready var field_label: Label = %FieldLabel
-@onready var enemy_list: VBoxContainer = %EnemyList
 @onready var info_label: Label = %InfoLabel
 @onready var skill_bar: HBoxContainer = %SkillBar
 @onready var target_bar: HBoxContainer = %TargetBar
@@ -22,12 +21,12 @@ func _ready() -> void:
 	sombra2.display_name = "Shadow"
 	battle = Battle.new([ben, tzizah]as Array[Combatant], [sombra1, sombra2]as Array[Combatant])
 	battle.rng.randomize()
+	clash_stage.setup(battle.allies, battle.enemies)
 	refresh()
 	_start_round()
 	how_to_play.visible = true
 	help_button.pressed.connect(_on_help_pressed)
 	startbutton.pressed.connect(_on_start_pressed)
-	clash_stage.setup(battle.allies, battle.enemies)
 
 
 func _on_help_pressed() -> void:
@@ -39,16 +38,13 @@ func _on_start_pressed() -> void:
 
 
 func refresh() -> void:
-	for n in enemy_list.get_children():
-		n.queue_free() 
+	clash_stage.clear_plans()
 	for c in battle.enemies:
 		var acao := battle.action_of(c)
 		if acao == null:
 			continue
-		var l := Label.new()
-		l.text = "%s: %s -> %s" % [c.display_name, acao.skill.display_name, acao.target.display_name]
-		enemy_list.add_child(l)
-		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		else:
+			clash_stage.show_plan(acao)
 	field_label.text = "Field Light: %d" % battle.field.light
 
 
@@ -60,6 +56,7 @@ func _clear(box: Node) -> void:
 func _run_round() -> void:
 	info_label.text = "Round %d" % battle.round_number
 	var events := battle.resolve_round()
+	clash_stage.clear_plans()
 	for e in events:
 		await clash_stage.play_event(e)
 	var st := battle.finish()

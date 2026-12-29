@@ -17,3 +17,6 @@ position = Vector2(400, 400)
 [node name="FighterB" parent="." unique_id=1325272865 instance=ExtResource("2_fghtr")]
 position = Vector2(800, 400)
 facing = -1
+
+[node name="Arrows" type="Node2D" parent="." unique_id=529230710]
+z_index = 1

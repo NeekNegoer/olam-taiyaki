@@ -6,6 +6,7 @@ signal finished
 const SPARK_DELAY := 0.12
 const ROUND_PAUSE := 0.35
 const FIGHTER_SCENE := preload("res://scenes/combat/fighter.tscn")
+const ARROW_SCENE := preload("res://scenes/combat/action_arrow.tscn")
 
 var speed: float = 1.0
 var playing: bool = false
@@ -176,6 +177,30 @@ func show_status(status: Dictionary) -> void:
 	for c in fighters:
 		fighters[c].set_vigor(status[c]["vigor"])
 		fighters[c].set_light(status[c]["light"])
+
+
+func clear_plans() -> void:
+	for f in fighters:
+		fighters[f].hide_intent()
+	for a in $Arrows.get_children():
+		$Arrows.remove_child(a)
+		a.queue_free()
+
+
+func show_plan(acao: Action) -> void:
+	var from: Fighter = fighters[acao.actor]
+	var to: Fighter = fighters[acao.target]
+	from.show_intent(acao.skill.display_name)
+	var color := Fighter.SHADOW_COLOR
+	if acao.target_action != null:
+		color = Fighter.LIGHT_COLOR
+	var arrow := ARROW_SCENE.instantiate()
+	$Arrows.add_child(arrow)
+	arrow.point_to(from.arrow_point(), to.arrow_point(), color)
+
+
+
+
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_BACKSPACE:
