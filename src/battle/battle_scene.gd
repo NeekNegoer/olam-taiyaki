@@ -3,7 +3,6 @@ extends Control
 
 @onready var clash_stage: ClashStage = $Stage
 @onready var field_label: Label = %FieldLabel
-@onready var ally_list: VBoxContainer = %AllyList
 @onready var enemy_list: VBoxContainer = %EnemyList
 @onready var info_label: Label = %InfoLabel
 @onready var skill_bar: HBoxContainer = %SkillBar
@@ -40,20 +39,14 @@ func _on_start_pressed() -> void:
 
 
 func refresh() -> void:
-	for n in ally_list.get_children():
-		n.queue_free()
 	for n in enemy_list.get_children():
-		n.queue_free()
-	for c in battle.allies:
-		var l := Label.new()
-		l.text = status_text(c)
-		ally_list.add_child(l)  
+		n.queue_free() 
 	for c in battle.enemies:
-		var l := Label.new()
-		l.text = status_text(c)
 		var acao := battle.action_of(c)
-		if acao != null:
-			l.text += "  -> %s  on %s" % [acao.skill.display_name, acao.target.display_name]
+		if acao == null:
+			continue
+		var l := Label.new()
+		l.text = "%s: %s -> %s" % [c.display_name, acao.skill.display_name, acao.target.display_name]
 		enemy_list.add_child(l)
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	field_label.text = "Field Light: %d" % battle.field.light
@@ -69,8 +62,8 @@ func _run_round() -> void:
 	var events := battle.resolve_round()
 	for e in events:
 		await clash_stage.play_event(e)
-		refresh()
 	var st := battle.finish()
+	clash_stage.show_status(battle.snapshot())
 	refresh()
 	if st == Battle.State.WON:
 		info_label.text = "Victory!"

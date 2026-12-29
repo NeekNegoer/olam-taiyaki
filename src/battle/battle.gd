@@ -67,7 +67,7 @@ func _counter_of(a: Action) -> Action:
 	return null
 
 
-
+	
 func _apply(skill: SkillData, r: ClashResult, target: Combatant, part: BodyPart = null) -> int:
 	var total := 0
 	for i in r.hits.size():
@@ -78,6 +78,7 @@ func _apply(skill: SkillData, r: ClashResult, target: Combatant, part: BodyPart 
 		else:
 			target.take_damage(damage)
 		total += damage
+		r.hits[i] = damage
 	target.on_hit(skill)
 	field.on_skill(skill)
 	return total
@@ -135,6 +136,7 @@ func resolve_round() -> Array[Dictionary]:
 			results.append(_clash(a, counter))
 		else:
 			results.append(_hit(a))
+		results[-1]["status"] = snapshot()
 	actions.clear()
 	round_number += 1
 	return results
@@ -184,3 +186,10 @@ func action_of(c: Combatant) -> Action:
 
 static func spark_index_for_hit(total_sparks: int, hits: int, i: int) -> int:
 	return total_sparks - hits + i
+
+
+func snapshot() -> Dictionary:
+	var snap := {}
+	for c in allies + enemies:
+		snap[c] = {"vigor": c.vigor, "light": c.light, "down": c.is_down()}
+	return snap

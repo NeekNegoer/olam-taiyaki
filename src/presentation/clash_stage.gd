@@ -92,6 +92,7 @@ func play(result: ClashResult, a: SkillData, b: SkillData) -> void:
 				_fighter(perdedor).flash()
 				_fighter(perdedor).play_pose(&"hit")
 				_fighter(perdedor).show_damage(step["damage"])
+				_fighter(perdedor).lose_vigor(step["damage"])
 				camera.shake()
 				await HitStop.freeze(get_tree())
 				_fighter(vencedor).return_home()
@@ -135,9 +136,11 @@ func play_event(event: Dictionary) -> void:
 		await play(event["result"], event["skill_a"], event["skill_b"])
 	else:
 		await play(event["result"], event["skill"], null)
-	if lados[0].is_down():
+	var status : Dictionary = event["status"]
+	show_status(status)
+	if status[lados[0]]["down"]:
 		fighter_a.show_down(0)
-	if lados[1].is_down():
+	if status[lados[1]]["down"]:
 		fighter_b.show_down(0)
 	fighter_a.show_sparks(0)
 	fighter_b.show_sparks(0)
@@ -167,6 +170,12 @@ func setup(allies: Array[Combatant], enemies: Array[Combatant]) -> void:
 func revive_all() -> void:
 	for f in fighters.values():
 		f.revive()
+
+
+func show_status(status: Dictionary) -> void:
+	for c in fighters:
+		fighters[c].set_vigor(status[c]["vigor"])
+		fighters[c].set_light(status[c]["light"])
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_BACKSPACE:

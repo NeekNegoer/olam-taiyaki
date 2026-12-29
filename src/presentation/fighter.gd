@@ -4,6 +4,8 @@ extends Node2D
 @export var facing: int = 1
 const SPARK_SCENE := preload("res://scenes/combat/spark_view.tscn")
 const DOWN_COLOR := Color(0.35, 0.35, 0.4)
+const LIGHT_COLOR := Color(1.0, 0.85, 0.4)
+const SHADOW_COLOR := Color(0.7, 0.5, 1.0)
 
 @onready var body: AnimatedSprite2D = $Body
 @onready var name_label: Label = $NameLabel
@@ -11,8 +13,14 @@ const DOWN_COLOR := Color(0.35, 0.35, 0.4)
 @onready var power_label: Label = $PowerLabel
 @export var frames: SpriteFrames
 
+@onready var vigor_bar: ProgressBar = $VigorBar
+@onready var vigor_label: Label = $VigorBar/VigorLabel
+@onready var light_label: Label = $LightLabel
+
 var home: Vector2
 var _power: int = 0
+var _vigor: int = 0
+var _vigor_tween: Tween
 
 
 func _ready() -> void:
@@ -141,3 +149,28 @@ func bind(c: Combatant) -> void:
 		body.sprite_frames = c.frames
 	hide_power()
 	revive()
+	vigor_bar.max_value = c.max_vigor
+	set_vigor(c.vigor)
+	set_light(c.light)
+
+
+func lose_vigor(amount: int) -> void:
+	set_vigor(_vigor - amount)
+
+
+func set_vigor(value: int) -> void:
+	_vigor = maxi(value, 0)
+	vigor_label.text = "%d/%d" % [_vigor, vigor_bar.max_value]
+	if _vigor_tween != null:
+		_vigor_tween.kill()
+	_vigor_tween = create_tween()
+	_vigor_tween.tween_property(vigor_bar, "value", _vigor, 0.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
+func set_light(value: int) -> void:
+	light_label.text = "Light: %+d" % value
+	if value > 0:
+		light_label.modulate = LIGHT_COLOR
+	elif value < 0:
+		light_label.modulate = SHADOW_COLOR
+	else:
+		light_label.modulate = Color.WHITE
