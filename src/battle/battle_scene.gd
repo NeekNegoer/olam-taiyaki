@@ -28,8 +28,7 @@ func _ready() -> void:
 	how_to_play.visible = true
 	help_button.pressed.connect(_on_help_pressed)
 	startbutton.pressed.connect(_on_start_pressed)
-	clash_stage.fighter_a.bind(ben)
-	clash_stage.fighter_b.bind(sombra1)
+	clash_stage.setup(battle.allies, battle.enemies)
 
 
 func _on_help_pressed() -> void:
@@ -69,7 +68,7 @@ func _run_round() -> void:
 	info_label.text = "Round %d" % battle.round_number
 	var events := battle.resolve_round()
 	for e in events:
-		await clash_stage.play_event(e, battle.allies)
+		await clash_stage.play_event(e)
 		refresh()
 	var st := battle.finish()
 	refresh()
@@ -78,6 +77,7 @@ func _run_round() -> void:
 	elif st == Battle.State.LOST:
 		info_label.text = Battle.DEFEAT_LINE
 		await get_tree().create_timer(2).timeout
+		clash_stage.revive_all()
 		_start_round()
 	else:
 		_start_round()

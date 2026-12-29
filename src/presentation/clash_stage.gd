@@ -5,9 +5,12 @@ signal finished
 
 const SPARK_DELAY := 0.12
 const ROUND_PAUSE := 0.35
+const FIGHTER_SCENE := preload("res://scenes/combat/fighter.tscn")
 
 var speed: float = 1.0
 var playing: bool = false
+var fighters := {}
+
 
 @onready var camera: CameraFx = $Camera
 @onready var fighter_a: Fighter = $FighterA
@@ -114,16 +117,20 @@ static func sides(event: Dictionary) -> Array[Combatant]:
 		return [b, a]
 	return [a, b]
 
-func play_event(event: Dictionary, allies: Array[Combatant]) -> void:
+func play_event(event: Dictionary) -> void:
 	var lados := sides(event)
-	var troca := false
-	if not (lados[0] in allies):
-		var tmp := fighter_a
-		fighter_a = fighter_b
-		fighter_b = tmp
-		troca = true
-	fighter_a.bind(lados[0])
-	fighter_b.bind(lados[1])
+	fighter_a = fighters[lados[0]]
+	fighter_b = fighters[lados[1]]
+	var casa_a := fighter_a.home
+	var casa_b := fighter_b.home
+	if fighter_a.facing == 1:
+		fighter_a.home = $FighterA.home
+		fighter_b.home = $FighterB.home
+	else:
+		fighter_a.home = $FighterB.home
+		fighter_b.home = $FighterA.home
+	fighter_a.return_home()
+	await fighter_b.return_home()
 	if event["kind"] == "clash":
 		await play(event["result"], event["skill_a"], event["skill_b"])
 	else:
@@ -132,12 +139,34 @@ func play_event(event: Dictionary, allies: Array[Combatant]) -> void:
 		fighter_a.show_down(0)
 	if lados[1].is_down():
 		fighter_b.show_down(0)
-	if troca:
-		var tmp := fighter_a
-		fighter_a = fighter_b
-		fighter_b = tmp
-	
+	fighter_a.show_sparks(0)
+	fighter_b.show_sparks(0)
+	fighter_a.home = casa_a
+	fighter_b.home = casa_b
+	fighter_a.return_home()
+	await fighter_b.return_home()
 
+func _add_fighter(c: Combatant, pos: Vector2, facing: int) -> void:
+	var f := FIGHTER_SCENE.instantiate()
+	f.facing = facing
+	f.position = pos
+	add_child(f)
+	f.bind(c)
+	fighters[c] = f
+
+
+func setup(allies: Array[Combatant], enemies: Array[Combatant]) -> void:
+	$FighterA.visible = false
+	$FighterB.visible = false
+	for i in allies.size():
+		_add_fighter(allies[i], Vector2(280 - i * 120, 400), 1)
+	for i in enemies.size():
+		_add_fighter(enemies[i], Vector2(920 + i * 120, 400), -1)
+
+
+func revive_all() -> void:
+	for f in fighters.values():
+		f.revive()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_BACKSPACE:
