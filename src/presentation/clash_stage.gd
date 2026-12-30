@@ -54,6 +54,10 @@ func play(result: ClashResult, a: SkillData, b: SkillData) -> void:
 				await _wait(SPARK_DELAY)
 			"resolve":
 				var perdedor: int = step["loser"]
+				if step["power_a"] == a.best_power(fighter_a.spark_row.get_child_count()):
+					fighter_a.highlight_power()
+				if step["power_b"] == b.best_power(fighter_b.spark_row.get_child_count()):
+					fighter_b.highlight_power()
 				fighter_a.play_pose(&"clash")
 				fighter_b.play_pose(&"clash")
 				fighter_a.lunge()

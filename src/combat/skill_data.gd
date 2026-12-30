@@ -34,3 +34,8 @@ static func make(p_id: StringName, p_base_power: int, p_sparks: int, p_spark_bon
 
 func spark_at(i: int) -> SparkData:
 	return spark_data[i]
+
+
+func best_power(count: int) -> int:
+	var best := count * (spark_bonus + clash_bonus)
+	return base_power + maxi(0, best)

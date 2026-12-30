@@ -195,3 +195,8 @@ func hide_intent() -> void:
 
 func arrow_point() -> Vector2:
 	return home + Vector2(45 * facing, -150)
+
+
+func highlight_power() -> void:
+	power_label.modulate = Color.GREEN
+	
