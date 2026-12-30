@@ -27,10 +27,7 @@ func plan(action: Action) -> bool:
 	if has_planned(action.actor):
 		return false
 	actions.append(action)
-	if action.target_action != null and action.target_action.target_action == null:
-		var inimiga := action.target_action
-		inimiga.target = action.actor
-		inimiga.target_action = action
+	_intercept(action)
 	return true
 
 
@@ -195,3 +192,29 @@ func snapshot() -> Dictionary:
 	for c in allies + enemies:
 		snap[c] = {"vigor": c.vigor, "light": c.light, "down": c.is_down()}
 	return snap
+
+
+
+func _intercept(action: Action) -> void:
+	var inimiga := action.target_action
+	if inimiga == null or inimiga.target_action != null:
+		return
+	inimiga.original_target = inimiga.target
+	inimiga.target = action.actor
+	inimiga.target_action = action
+
+
+func cancel(actor: Combatant) -> void:
+	var acao := action_of(actor)
+	if acao == null:
+		return
+	actions.erase(acao)
+	if not acao.is_clash():
+		return
+	var inimiga := acao.target_action
+	inimiga.target = inimiga.original_target
+	inimiga.target_action = null
+	for outra in actions:
+		if outra.target_action == inimiga:
+			_intercept(outra)
+			return

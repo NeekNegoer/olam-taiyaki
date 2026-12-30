@@ -5,6 +5,7 @@ var actor: Combatant
 var skill: SkillData
 var target: Combatant
 var target_action: Action = null
+var original_target: Combatant = null
 
 
 static func make(p_actor: Combatant, p_skill: SkillData, p_target: Combatant) -> Action:
