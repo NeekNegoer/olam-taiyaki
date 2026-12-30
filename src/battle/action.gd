@@ -23,3 +23,9 @@ static func aim(p_actor: Combatant, p_skill: SkillData, p_target_action: Action)
 	a.target_action = p_target_action
 	a.target = p_target_action.actor
 	return a
+
+
+func is_clash() -> bool:
+	if target_action != null and target_action.target_action == self:
+		return true
+	return false

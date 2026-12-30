@@ -23,4 +23,5 @@ display_name = "Quick Slash"
 base_power = 6
 spark_bonus = 8
 spark_data = Array[ExtResource("2_miwf1")]([SubResource("Resource_8kkbd"), SubResource("Resource_8t5od"), SubResource("Resource_5f0ph")])
+light_all_lit = 1
 metadata/_custom_type_script = "uid://cxtgpmhavo7ao"

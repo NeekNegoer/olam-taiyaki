@@ -39,12 +39,8 @@ func _on_start_pressed() -> void:
 
 func refresh() -> void:
 	clash_stage.clear_plans()
-	for c in battle.enemies:
-		var acao := battle.action_of(c)
-		if acao == null:
-			continue
-		else:
-			clash_stage.show_plan(acao)
+	for acao in battle.actions:
+		clash_stage.show_plan(acao)
 	field_label.text = "Field Light: %d" % battle.field.light
 
 

@@ -195,12 +195,15 @@ func show_plan(acao: Action) -> void:
 	var from: Fighter = fighters[acao.actor]
 	var to: Fighter = fighters[acao.target]
 	from.show_intent(acao.skill.display_name)
-	var color := Fighter.SHADOW_COLOR
-	if acao.target_action != null:
-		color = Fighter.LIGHT_COLOR
+	var color := Fighter.LIGHT_COLOR
+	if from.facing == -1:
+		color = Fighter.SHADOW_COLOR
 	var arrow := ARROW_SCENE.instantiate()
+	var until := 1.0
+	if acao.is_clash():
+		until = 0.48
 	$Arrows.add_child(arrow)
-	arrow.point_to(from.arrow_point(), to.arrow_point(), color)
+	arrow.point_to(from.arrow_point(), to.arrow_point(), color, until)
 
 
 
