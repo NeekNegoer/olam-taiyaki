@@ -52,19 +52,7 @@ offset_right = 20.0
 offset_bottom = -46.0
 grow_horizontal = 2
 grow_vertical = 0
-
-[node name="TargetBar" type="HBoxContainer" parent="UI" unique_id=1747052203]
-unique_name_in_owner = true
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -20.0
-offset_top = -40.0
-offset_right = 20.0
-grow_horizontal = 2
-grow_vertical = 0
+theme_override_constants/separation = 48
 
 [node name="HowToPlay" type="PanelContainer" parent="UI" unique_id=1018238353]
 unique_name_in_owner = true
@@ -104,8 +92,10 @@ layout_mode = 2
 size_flags_vertical = 3
 text = "Your party (left) fights the shadows (right). Each round, everyone picks one skill.
 
-1. Choose a skill on the bottom bar, then click the enemy action you want to attack.
-   You can see what each enemy is going to do before you choose.
+1. Choose a skill for each ally, in any order, then click the enemy you want to attack.
+   The arrows show who each enemy is going to attack. Click a skill again to cancel it.
+   When everyone is ready, press Fight!
+
 2. If that enemy is attacking you back, it's a CLASH: both skills roll their sparks.
    Each lit spark adds power. The higher power wins, and the loser loses a spark.
    Whoever runs out of sparks first loses the clash and takes the hit.
@@ -134,3 +124,20 @@ offset_left = -16.0
 offset_bottom = 31.0
 grow_horizontal = 0
 text = "?"
+
+[node name="FightButton" type="Button" parent="UI" unique_id=1320492029]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(140, 56)
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -164.0
+offset_top = -80.0
+offset_right = -24.0
+offset_bottom = -24.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 24
+text = "Fight!"

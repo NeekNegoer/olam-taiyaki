@@ -22,6 +22,22 @@ corner_radius_top_right = 3
 corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3gchb"]
+bg_color = Color(1, 0.8509804, 0.4, 0.078431375)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.8509804, 0.4, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2n8fx"]
+bg_color = Color(1, 0.8509804, 0.4, 0.29411766)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.8509804, 0.4, 1)
+
 [node name="Fighter" type="Node2D" unique_id=1119806751]
 script = ExtResource("1_3gchb")
 
@@ -86,3 +102,13 @@ offset_right = 60.0
 offset_bottom = -165.0
 theme_override_font_sizes/font_size = 14
 horizontal_alignment = 1
+
+[node name="TargetButton" type="Button" parent="." unique_id=1614921544]
+visible = false
+offset_left = -55.0
+offset_top = -160.0
+offset_right = 55.0
+offset_bottom = 5.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_3gchb")
+theme_override_styles/hover = SubResource("StyleBoxFlat_2n8fx")

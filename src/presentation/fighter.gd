@@ -16,6 +16,7 @@ const PLACEHOLDER := preload("res://assets/art/combat/characters/Ben/ben_frames.
 @onready var vigor_bar: ProgressBar = $VigorBar
 @onready var vigor_label: Label = $VigorBar/VigorLabel
 @onready var light_label: Label = $LightLabel
+@onready var target_button: Button = $TargetButton
 
 @export var frames: SpriteFrames
 
@@ -200,3 +201,6 @@ func arrow_point() -> Vector2:
 func highlight_power() -> void:
 	power_label.modulate = Color.GREEN
 	
+
+func set_targetable(on: bool) -> void:
+	target_button.visible = on

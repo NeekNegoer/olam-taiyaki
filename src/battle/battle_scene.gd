@@ -5,12 +5,15 @@ extends Control
 @onready var field_label: Label = %FieldLabel
 @onready var info_label: Label = %InfoLabel
 @onready var skill_bar: HBoxContainer = %SkillBar
-@onready var target_bar: HBoxContainer = %TargetBar
+@onready var fight_button: Button = %FightButton
 @onready var how_to_play: PanelContainer = %HowToPlay
 @onready var help_button: Button = %HelpButton
 @onready var startbutton: Button = %StartButton
 
+
 var battle: Battle
+var selected_ally: Combatant = null
+var selected_skill: SkillData = null
 
 
 func _ready() -> void:
@@ -27,6 +30,9 @@ func _ready() -> void:
 	how_to_play.visible = true
 	help_button.pressed.connect(_on_help_pressed)
 	startbutton.pressed.connect(_on_start_pressed)
+	fight_button.pressed.connect(_run_round)
+	for e in battle.enemies:
+		clash_stage.fighters[e].target_button.pressed.connect(_on_enemy_clicked.bind(e))
 
 
 func _on_help_pressed() -> void:
@@ -42,14 +48,27 @@ func refresh() -> void:
 	for acao in battle.actions:
 		clash_stage.show_plan(acao)
 	field_label.text = "Field Light: %d" % battle.field.light
-
+	_build_skills()
+	for e in battle.enemies:
+		clash_stage.fighters[e].set_targetable(selected_skill != null and battle.action_of(e) != null)
+	fight_button.disabled = not battle.is_ready()
+	if selected_ally != null and selected_skill != null:
+		info_label.text = "%s: choose an enemy" % selected_skill.display_name
+	else:
+		if battle.is_ready():
+			info_label.text = "Ready!"
+		else:
+			info_label.text = "Choose a skill for each ally"
 
 func _clear(box: Node) -> void:
 	for n in box.get_children():
+		box.remove_child(n)
 		n.queue_free()
 
 
 func _run_round() -> void:
+	skill_bar.visible = false
+	fight_button.visible = false
 	info_label.text = "Round %d" % battle.round_number
 	var events := battle.resolve_round()
 	clash_stage.clear_plans()
@@ -69,45 +88,23 @@ func _run_round() -> void:
 		_start_round()
 
 
-func start_turn() -> void:
-	var ally := battle.next_ally()
-	_clear(skill_bar)
-	_clear(target_bar)
-	if ally == null:
-		_run_round()
-		return
-	info_label.text = "%s's turn" % ally.display_name
-	for s in ally.skills:
-		var b := Button.new()
-		b.text = s.display_name
-		b.pressed.connect(_on_skill.bind(ally, s))
-		skill_bar.add_child(b)
-
-
 func _on_skill(ally: Combatant, skill: SkillData) -> void:
-	_clear(target_bar)
-	for e in battle.enemies:
-		var acao := battle.action_of(e)
-		if acao == null:
-			continue
-		if e.is_down():
-			continue
-		var b := Button.new()
-		b.text = target_text(skill, e) + ": " + acao.skill.display_name
-		b.pressed.connect(_on_target.bind(ally, skill, acao))
-		target_bar.add_child(b)
-
-
-func _on_target(ally: Combatant, skill: SkillData, inimiga: Action) -> void:
-	battle.plan(Action.aim(ally, skill, inimiga))
+	var ja_estava: bool = battle.action_of(ally) != null and battle.action_of(ally).skill == skill or (selected_ally == ally and selected_skill == skill)
+	battle.cancel(ally)
+	if ja_estava:
+		selected_ally = null
+		selected_skill = null
+	else:
+		selected_ally = ally
+		selected_skill = skill
 	refresh()
-	start_turn()
 
 
 func _start_round()  -> void:
 	battle.plan_enemies()
+	skill_bar.visible = true
+	fight_button.visible = true
 	refresh()
-	start_turn()
 
 
 static func status_text(c: Combatant) -> String:
@@ -125,3 +122,37 @@ static func target_text(skill, target) -> String:
 		return "%s (+%d%%)" % [target.display_name, p]
 	else:
 		return "%s (%d%%)" % [target.display_name, p]
+
+
+func _build_skills() -> void:
+	_clear(skill_bar)
+	for ally in battle.allies:
+		var ally_action := battle.action_of(ally)
+		var column := VBoxContainer.new()
+		skill_bar.add_child(column)
+		skill_bar.move_child(column, 0)
+		var label := Label.new()
+		label.text = ally.display_name
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		column.add_child(label)
+		for s in ally.skills:
+			var b := Button.new()
+			b.toggle_mode = true
+			b.disabled = not ally.can_act()
+			b.button_pressed = ally_action != null and ally_action.skill == s or (selected_ally == ally and selected_skill == s)
+			b.pressed.connect(_on_skill.bind(ally, s))
+			b.text = s.display_name
+			column.add_child(b)
+	
+
+func _on_enemy_clicked(enemy: Combatant) -> void:
+	if selected_ally == null or selected_skill == null:
+		return
+	battle.plan(Action.aim(selected_ally, selected_skill, battle.action_of(enemy)))
+	selected_ally = null
+	selected_skill = null
+	refresh()
+	
+
+
