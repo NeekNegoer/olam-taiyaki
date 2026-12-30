@@ -15,10 +15,10 @@ func test_status_de_apagado():
 	assert_eq(BattleScene.status_text(ben), "Ben  Vigor 0/20  Light 0  (Extinguished)")
 
 
-func test_alvo_normal_so_o_nome():
+func test_alvo_normal_nao_mostra_nada():
 	var s := SkillData.make(&"corte", 3, 2, 1, SkillData.Stone.RED)
 	var sombra := Combatant.new("Sombra", 20)
-	assert_eq(BattleScene.target_text(s, sombra), "Sombra")
+	assert_eq(BattleScene.weakness_text(s, sombra), "")
 
 
 func test_alvo_fraco_mostra_porcentagem():
@@ -26,7 +26,7 @@ func test_alvo_fraco_mostra_porcentagem():
 	s.pair = Virtue.Pair.HUMILITY
 	var sombra := Combatant.new("Sombra", 20)
 	sombra.resist[Virtue.Pair.HUMILITY] = Resistance.Tier.WEAK
-	assert_eq(BattleScene.target_text(s, sombra), "Sombra (+50%)")
+	assert_eq(BattleScene.weakness_text(s, sombra), "+50%")
 
 
 func test_alvo_resistente_mostra_negativo():
@@ -34,4 +34,4 @@ func test_alvo_resistente_mostra_negativo():
 	s.pair = Virtue.Pair.HUMILITY
 	var sombra := Combatant.new("Sombra", 20)
 	sombra.resist[Virtue.Pair.HUMILITY] = Resistance.Tier.RESISTANT
-	assert_eq(BattleScene.target_text(s, sombra), "Sombra (-50%)")
+	assert_eq(BattleScene.weakness_text(s, sombra), "-50%")

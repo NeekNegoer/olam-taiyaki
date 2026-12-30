@@ -40,3 +40,8 @@ func spark_at(i: int) -> SparkData:
 func best_power(count: int) -> int:
 	var best := count * (spark_bonus + clash_bonus)
 	return base_power + maxi(0, best)
+
+
+func worst_power(count: int) -> int:
+	var worst := count * (spark_bonus + clash_bonus)
+	return maxi(0, base_power + mini(0, worst))

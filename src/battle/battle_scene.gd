@@ -11,6 +11,8 @@ extends Control
 @onready var startbutton: Button = %StartButton
 
 
+const CARD_SCENE := preload("res://scenes/battle/skill_card.tscn")
+
 var battle: Battle
 var selected_ally: Combatant = null
 var selected_skill: SkillData = null
@@ -51,6 +53,8 @@ func refresh() -> void:
 	_build_skills()
 	for e in battle.enemies:
 		clash_stage.fighters[e].set_targetable(selected_skill != null and battle.action_of(e) != null)
+		if selected_skill != null and battle.action_of(e) != null:
+			clash_stage.fighters[e].target_button.text = weakness_text(selected_skill, e)
 	fight_button.disabled = not battle.is_ready()
 	if selected_ally != null and selected_skill != null:
 		info_label.text = "%s: choose an enemy" % selected_skill.display_name
@@ -114,14 +118,13 @@ static func status_text(c: Combatant) -> String:
 	return texto
 
 
-static func target_text(skill, target) -> String:
+
+static func weakness_text(skill: SkillData, target: Combatant) -> String:
 	var p := Damage.preview_percent(skill, target)
 	if p == 0:
-		return target.display_name
-	if p > 0:
-		return "%s (+%d%%)" % [target.display_name, p]
+		return ""
 	else:
-		return "%s (%d%%)" % [target.display_name, p]
+		return "%+d%%" % p
 
 
 func _build_skills() -> void:
@@ -137,13 +140,12 @@ func _build_skills() -> void:
 		label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		column.add_child(label)
 		for s in ally.skills:
-			var b := Button.new()
-			b.toggle_mode = true
+			var b: SkillCard = CARD_SCENE.instantiate()
 			b.disabled = not ally.can_act()
 			b.button_pressed = ally_action != null and ally_action.skill == s or (selected_ally == ally and selected_skill == s)
 			b.pressed.connect(_on_skill.bind(ally, s))
-			b.text = s.display_name
 			column.add_child(b)
+			b.setup(s)
 	
 
 func _on_enemy_clicked(enemy: Combatant) -> void:
