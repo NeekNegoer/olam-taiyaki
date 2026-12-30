@@ -9,6 +9,7 @@ extends Control
 @onready var how_to_play: PanelContainer = %HowToPlay
 @onready var help_button: Button = %HelpButton
 @onready var startbutton: Button = %StartButton
+@onready var field_bar: FieldLightBar = %FieldBar
 
 
 const CARD_SCENE := preload("res://scenes/battle/skill_card.tscn")
@@ -49,7 +50,8 @@ func refresh() -> void:
 	clash_stage.clear_plans()
 	for acao in battle.actions:
 		clash_stage.show_plan(acao)
-	field_label.text = "Field Light: %d" % battle.field.light
+	field_label.text = "Field Light: %+d" % battle.field.light
+	field_bar.set_light(battle.field.light)
 	_build_skills()
 	for e in battle.enemies:
 		clash_stage.fighters[e].set_targetable(selected_skill != null and battle.action_of(e) != null)
@@ -156,5 +158,3 @@ func _on_enemy_clicked(enemy: Combatant) -> void:
 	selected_skill = null
 	refresh()
 	
-
-

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c7vgrbh61lbsc" path="res://src/battle/battle_scene.gd" id="1_6iigb"]
 [ext_resource type="PackedScene" uid="uid://dqv2pkn42tjg" path="res://scenes/combat/clash_stage.tscn" id="2_pu738"]
+[ext_resource type="Script" uid="uid://cp57prgkokfug" path="res://src/presentation/field_light_bar.gd" id="3_pu738"]
 
 [node name="BattleScene" type="Control" unique_id=1739235177]
 layout_mode = 3
@@ -141,3 +142,29 @@ grow_horizontal = 0
 grow_vertical = 0
 theme_override_font_sizes/font_size = 24
 text = "Fight!"
+
+[node name="FieldBar" type="ColorRect" parent="UI" unique_id=947715880]
+unique_name_in_owner = true
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -150.0
+offset_top = 28.0
+offset_right = 150.0
+offset_bottom = 38.0
+grow_horizontal = 2
+color = Color(0.050980393, 0.050980393, 0.050980393, 1)
+script = ExtResource("3_pu738")
+
+[node name="Fill" type="ColorRect" parent="UI/FieldBar" unique_id=1388691631]
+layout_mode = 0
+offset_left = 150.0
+offset_right = 150.0
+offset_bottom = 10.0
+
+[node name="Middle" type="ColorRect" parent="UI/FieldBar" unique_id=1037085829]
+layout_mode = 0
+offset_left = 149.0
+offset_top = -3.0
+offset_right = 151.0
+offset_bottom = 13.0
