@@ -15,6 +15,7 @@ enum Stone {RED, YELLOW, WHITE, BLACK}
 @export var light_on_hit: int = 0
 @export var field_light: int = 0
 @export var spark_data: Array[SparkData] = []
+@export var light_all_lit: int = 0
 
 var sparks: int:
 	get:

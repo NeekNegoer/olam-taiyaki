@@ -68,7 +68,7 @@ func _counter_of(a: Action) -> Action:
 
 
 	
-func _apply(skill: SkillData, r: ClashResult, target: Combatant, part: BodyPart = null) -> int:
+func _apply(actor: Combatant, skill: SkillData, r: ClashResult, target: Combatant, part: BodyPart = null) -> int:
 	var total := 0
 	for i in r.hits.size():
 		var h := r.hits[i]
@@ -81,6 +81,8 @@ func _apply(skill: SkillData, r: ClashResult, target: Combatant, part: BodyPart 
 		r.hits[i] = damage
 	target.on_hit(skill)
 	field.on_skill(skill)
+	if not r.hit_lit.is_empty() and not r.hit_lit.has(false):
+		actor.add_light(skill.light_all_lit * r.hit_lit.size())
 	return total
 
 
@@ -89,7 +91,7 @@ func _hit(a: Action) -> Dictionary:
 	var parte: BodyPart = null
 	if a.target_action != null:
 		parte = a.target.part_of(a.target_action.skill)
-	var dmg := _apply(a.skill, r, a.target, parte)
+	var dmg := _apply(a.actor, a.skill, r, a.target, parte)
 	return {
 		"kind": "hit",
 		"actor": a.actor,
@@ -108,7 +110,7 @@ func _clash(a: Action, b: Action) -> Dictionary:
 	win.actor.on_clash_won()
 	lose.actor.on_clash_lost()
 	var parte := lose.actor.part_of(lose.skill)
-	var dmg := _apply(win.skill, r, lose.actor, parte)
+	var dmg := _apply(win.actor, win.skill, r, lose.actor, parte)
 	return {
 		"kind": "clash",
 		"actor": win.actor,
