@@ -10,6 +10,10 @@ var rng := RandomNumberGenerator.new()
 var actions: Array[Action] = []
 var round_number: int = 1
 var standalone: bool = true
+var waves: Array = []
+var wave_index: int = 0
+
+
 
 const DEFEAT_LINE := "No... That is not how it happened..."
 
@@ -17,6 +21,7 @@ const DEFEAT_LINE := "No... That is not how it happened..."
 func _init(p_allies: Array[Combatant], p_enemies: Array[Combatant]) -> void:
 	allies = p_allies
 	enemies = p_enemies
+	waves = [enemies]
 
 
 func plan(action: Action) -> bool:
@@ -46,7 +51,7 @@ func is_ready() -> bool:
 
 
 func state() -> State:
-	if Combatant.all_down(enemies):
+	if Combatant.all_down(enemies) and not has_next_wave():
 		return State.WON
 	if Combatant.all_down(allies):
 		return State.LOST
@@ -142,11 +147,16 @@ func resolve_round() -> Array[Dictionary]:
 
 
 func restart() -> void:
-	for c in allies + enemies:
+	for c in allies:
 		c.reset()
+	for wave in waves:
+		for c in wave:
+			c.reset()
 	actions.clear()
 	field.light = 0
 	round_number = 1
+	wave_index = 0
+	enemies = waves[0]
 
 
 func finish() -> State:
@@ -218,3 +228,20 @@ func cancel(actor: Combatant) -> void:
 		if outra.target_action == inimiga:
 			_intercept(outra)
 			return
+
+
+func add_wave(wave: Array[Combatant]) -> void:
+	waves.append(wave)
+
+func next_wave() -> bool:
+	if not has_next_wave() or not Combatant.all_down(enemies) or Combatant.all_down(allies):
+		return false
+	else:
+		wave_index += 1
+		enemies = waves[wave_index]
+		actions.clear()
+		return true
+		
+
+func has_next_wave() -> bool:
+	return wave_index < waves.size() - 1
