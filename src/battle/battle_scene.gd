@@ -88,12 +88,13 @@ func _run_round() -> void:
 	if st == Battle.State.LOST or battle.next_wave():
 		await clash_stage.enter_wave(battle.enemies)
 		_connect_enemies()
-	clash_stage.show_status(battle.snapshot())
-	refresh()
 	if st == Battle.State.WON:
 		info_label.text = "Victory!"
 	else:
+		clash_stage.show_status(battle.snapshot())
+		refresh()
 		_start_round()
+		
 
 
 

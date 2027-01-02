@@ -7,9 +7,10 @@ const SPARK_DELAY := 0.12
 const ROUND_PAUSE := 0.35
 const FIGHTER_SCENE := preload("res://scenes/combat/fighter.tscn")
 const ARROW_SCENE := preload("res://scenes/combat/action_arrow.tscn")
-const ALLY_X := 300
-const ENEMY_X := 852
-const SLOT_GAP := 110
+const LINE_X := 2.6
+const CLASH_X := 1.7
+const SLOT_GAP := 2.3
+const SLANT := 0.75
 const ENTER_TIME := 0.8
 
 
@@ -21,6 +22,14 @@ var fighters := {}
 @onready var camera: CameraFx = $Camera
 @onready var fighter_a: Fighter = $FighterA
 @onready var fighter_b: Fighter = $FighterB
+@onready var orbit: OrbitCamera = $Orbit
+
+
+func _ready() -> void:
+	$FighterA.ground = Vector3(-CLASH_X, 0, 0)
+	$FighterA.home = $FighterA.ground
+	$FighterB.ground = Vector3(CLASH_X, 0, 0)
+	$FighterB.home = $FighterB.ground
 
 
 func play(result: ClashResult, a: SkillData, b: SkillData) -> void:
@@ -159,10 +168,10 @@ func play_event(event: Dictionary) -> void:
 	fighter_a.return_home()
 	await fighter_b.return_home()
 
-func _add_fighter(c: Combatant, pos: Vector2, facing: int) -> void:
+func _add_fighter(c: Combatant, pos: Vector3, facing: int) -> void:
 	var f := FIGHTER_SCENE.instantiate()
 	f.facing = facing
-	f.position = pos
+	f.ground = pos
 	add_child(f)
 	f.bind(c)
 	fighters[c] = f
@@ -172,8 +181,9 @@ func setup(allies: Array[Combatant], enemies: Array[Combatant]) -> void:
 	$FighterA.visible = false
 	$FighterB.visible = false
 	for i in allies.size():
-		_add_fighter(allies[i], Vector2(ALLY_X - i * SLOT_GAP, 400), 1)
+		_add_fighter(allies[i], _slot(i, -1), 1)
 	_add_enemies(enemies)
+	_place()
 
 
 func revive_all() -> void:
@@ -212,8 +222,7 @@ func show_plan(acao: Action) -> void:
 
 func _add_enemies(enemies: Array[Combatant]) -> void:
 	for i in enemies.size():
-		_add_fighter(enemies[i], Vector2(ENEMY_X + i * SLOT_GAP, 400), -1)
-
+		_add_fighter(enemies[i], _slot(i, 1), -1)
 
 func enter_wave(enemies: Array[Combatant]) -> void:
 	for f in fighters.keys():
@@ -222,10 +231,25 @@ func enter_wave(enemies: Array[Combatant]) -> void:
 			fighters.erase(f)
 	_add_enemies(enemies)
 	for c in enemies:
-		fighters[c].global_position.x += 500
+		fighters[c].ground.x += 6
 		fighters[c].return_home(ENTER_TIME)
 	await _wait(ENTER_TIME)
 		
+
+func _slot(i: int, side: int) -> Vector3:
+	return Vector3(side * (LINE_X + i * SLANT), 0, (i - 1) * SLOT_GAP)
+
+
+func _place() -> void:
+	for f in get_children():
+		if f is Fighter:
+			f.position = orbit.to_screen(f.ground)
+			f.scale = Vector2.ONE * orbit.scale_at(f.ground)
+			f.z_index = int(f.scale.x * 100) - 200
+
+
+func _process(delta: float) -> void:
+	_place()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_BACKSPACE:

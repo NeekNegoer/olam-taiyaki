@@ -20,14 +20,15 @@ const PLACEHOLDER := preload("res://assets/art/combat/characters/Ben/ben_frames.
 
 @export var frames: SpriteFrames
 
-var home: Vector2
+var home: Vector3
 var _power: int = 0
 var _vigor: int = 0
 var _vigor_tween: Tween
+var ground: Vector3
 
 
 func _ready() -> void:
-	home = global_position
+	home = ground
 	body.flip_h = facing == -1
 	if frames:
 		body.sprite_frames = frames
@@ -54,25 +55,25 @@ func hit_anim(skill_id: StringName, i: int) -> StringName:
 	return &"idle"
 
 
-func lunge(distance: float = 120.0, duration: float = 0.25) -> void:
+func lunge(distance: float = 1.2, duration: float = 0.25) -> void:
 	var tween := create_tween()
-	var target_pos := home + Vector2(distance * facing, 0)
-	tween.tween_property(self, "global_position", target_pos, duration).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	var target_pos := home + Vector3(distance * facing, 0, 0)
+	tween.tween_property(self, "ground", target_pos, duration).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	await tween.finished
 
 
-func recoil(distance: float = 40.0, duration: float = 0.2) -> void:
+func recoil(distance: float = 0.5, duration: float = 0.2) -> void:
 	var tween := create_tween()
-	var initial_pos := global_position
-	var recoil_pos := initial_pos - Vector2(distance * facing, 0)
-	tween.tween_property(self, "global_position", recoil_pos, duration * 0.5).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	tween.tween_property(self, "global_position", initial_pos, duration * 0.5).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	var initial_pos := ground
+	var recoil_pos := initial_pos - Vector3(distance * facing, 0, 0)
+	tween.tween_property(self, "ground", recoil_pos, duration * 0.5).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tween.tween_property(self, "ground", initial_pos, duration * 0.5).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	await tween.finished
 
 
 func return_home(duration: float = 0.2) -> void:
 	var tween := create_tween()
-	tween.tween_property(self, "global_position", home, duration).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tween.tween_property(self, "ground", home, duration).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	await tween.finished
 
 
@@ -194,8 +195,9 @@ func hide_intent() -> void:
 	intent_label.visible = false
 
 
+
 func arrow_point() -> Vector2:
-	return home + Vector2(45 * facing, -150)
+	return position + Vector2(45 * facing, -150) * scale
 
 
 func highlight_power() -> void:
