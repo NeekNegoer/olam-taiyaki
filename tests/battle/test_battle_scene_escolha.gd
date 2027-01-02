@@ -6,7 +6,7 @@ const BATTLE_SCENE := preload("res://scenes/battle/battle_scene.tscn")
 var cena
 var b: Battle
 var ben: Combatant
-var tzizah: Combatant
+var leannah: Combatant
 
 
 func before_each() -> void:
@@ -14,7 +14,7 @@ func before_each() -> void:
 	add_child_autofree(cena)
 	b = cena.battle
 	ben = b.allies[0]
-	tzizah = b.allies[1]
+	leannah = b.allies[1]
 
 
 func _alvo_ligado(i: int) -> bool:
@@ -51,8 +51,8 @@ func test_clicar_de_novo_solta_a_habilidade() -> void:
 
 
 func test_escolhe_em_qualquer_ordem_e_no_inimigo_certo() -> void:
-	_escolher(tzizah, 1)
-	assert_eq(b.action_of(tzizah).target, b.enemies[1])
+	_escolher(leannah, 1)
+	assert_eq(b.action_of(leannah).target, b.enemies[1])
 	assert_null(b.action_of(ben))
 	assert_null(cena.selected_skill, "depois do alvo, nada fica escolhido")
 	assert_false(_alvo_ligado(0))
@@ -67,9 +67,9 @@ func test_clicar_na_habilidade_planejada_cancela() -> void:
 
 func test_fight_so_liga_com_todos_prontos() -> void:
 	assert_true(cena.fight_button.disabled)
-	_escolher(ben, 0)
-	assert_true(cena.fight_button.disabled)
-	_escolher(tzizah, 1)
+	for i in b.allies.size():
+		assert_true(cena.fight_button.disabled)
+		_escolher(b.allies[i], i % b.enemies.size())
 	assert_false(cena.fight_button.disabled)
 	cena._on_skill(ben, ben.skills[0])
 	assert_true(cena.fight_button.disabled)

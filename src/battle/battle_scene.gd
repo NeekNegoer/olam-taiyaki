@@ -21,17 +21,18 @@ var selected_skill: SkillData = null
 
 func _ready() -> void:
 	var ben := Combatant.from_identity(preload("res://data/identities/ben_aprendiz.tres"))
-	var tzizah := Combatant.from_identity(preload("res://data/identities/tzizah_base.tres"))
+	var leannah := Combatant.from_identity(preload("res://data/identities/leannah_base.tres"))
+	var adin := Combatant.from_identity(preload("res://data/identities/adin_base.tres"))
 	var sombra1 := Combatant.from_identity(preload("res://data/identities/sombra.tres"))
 	var sombra2 := Combatant.from_identity(preload("res://data/identities/sombra.tres"))
 	sombra2.display_name = "Shadow"
-	battle = Battle.new([ben, tzizah]as Array[Combatant], [sombra1, sombra2]as Array[Combatant])
+	battle = Battle.new([ben, leannah, adin]as Array[Combatant], [sombra1, sombra2]as Array[Combatant])
 	battle.rng.randomize()
 	clash_stage.setup(battle.allies, battle.enemies)
 	refresh()
 	_start_round()
 	how_to_play.visible = true
-	help_button.pressed.connect(_on_help_pressed)
+	help_button.pressed.connect(_on_help_pressed)	
 	startbutton.pressed.connect(_on_start_pressed)
 	fight_button.pressed.connect(_run_round)
 	for e in battle.enemies:

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="IdentityData" format=3 uid="uid://dfgwbcahiadjm"]
+
+[ext_resource type="Script" uid="uid://bk3otph2ggwdf" path="res://src/combat/level_up_data.gd" id="1_84wdl"]
+[ext_resource type="Script" uid="uid://5usuv7celrcw" path="res://src/combat/identity_data.gd" id="2_gxe56"]
+[ext_resource type="Script" uid="uid://cxtgpmhavo7ao" path="res://src/combat/skill_data.gd" id="3_y17ew"]
+[ext_resource type="Resource" uid="uid://bu46umwqqmyy1" path="res://data/skills/halom_light.tres" id="4_84wdl"]
+
+[resource]
+script = ExtResource("2_gxe56")
+id = &"leannah_base"
+display_name = "Leannah"
+character = &"leannah"
+max_vigor = 50
+skills = Array[ExtResource("3_y17ew")]([ExtResource("4_84wdl")])
+metadata/_custom_type_script = "uid://5usuv7celrcw"

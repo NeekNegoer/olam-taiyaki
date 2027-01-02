@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="IdentityData" format=3 uid="uid://cqj4g3afhlob4"]
+
+[ext_resource type="Script" uid="uid://bk3otph2ggwdf" path="res://src/combat/level_up_data.gd" id="1_gq2jg"]
+[ext_resource type="Script" uid="uid://5usuv7celrcw" path="res://src/combat/identity_data.gd" id="2_ooak8"]
+[ext_resource type="Script" uid="uid://cxtgpmhavo7ao" path="res://src/combat/skill_data.gd" id="3_1tytl"]
+[ext_resource type="Resource" uid="uid://okfkor1157r3" path="res://data/skills/sling_shot.tres" id="4_gq2jg"]
+
+[resource]
+script = ExtResource("2_ooak8")
+id = &"adin_base"
+display_name = "Adin"
+character = &"adin"
+max_vigor = 50
+skills = Array[ExtResource("3_1tytl")]([ExtResource("4_gq2jg")])
+metadata/_custom_type_script = "uid://5usuv7celrcw"

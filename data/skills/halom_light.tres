@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="SkillData" format=3 uid="uid://bu46umwqqmyy1"]
+
+[ext_resource type="Script" uid="uid://cxtgpmhavo7ao" path="res://src/combat/skill_data.gd" id="1_w2xpu"]
+[ext_resource type="Script" uid="uid://dmljxyc46d0jt" path="res://src/combat/spark_data.gd" id="2_h2vrp"]
+[ext_resource type="Script" uid="uid://blif01qsg5rga" path="res://src/combat/effect_data.gd" id="3_x8b5q"]
+
+[sub_resource type="Resource" id="Resource_8kkbd"]
+script = ExtResource("2_h2vrp")
+damage_type = 2
+metadata/_custom_type_script = "uid://dmljxyc46d0jt"
+
+[sub_resource type="Resource" id="Resource_8t5od"]
+script = ExtResource("2_h2vrp")
+damage_type = 2
+metadata/_custom_type_script = "uid://dmljxyc46d0jt"
+
+[resource]
+script = ExtResource("1_w2xpu")
+id = &"halom_light"
+display_name = "Halom's Light"
+base_power = 10
+spark_bonus = 5
+field_light = 2
+spark_data = Array[ExtResource("2_h2vrp")]([SubResource("Resource_8kkbd"), SubResource("Resource_8t5od")])
+metadata/_custom_type_script = "uid://cxtgpmhavo7ao"

@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="SkillData" format=3 uid="uid://okfkor1157r3"]
+
+[ext_resource type="Script" uid="uid://cxtgpmhavo7ao" path="res://src/combat/skill_data.gd" id="1_lc67s"]
+[ext_resource type="Script" uid="uid://dmljxyc46d0jt" path="res://src/combat/spark_data.gd" id="2_yrc3s"]
+[ext_resource type="Script" uid="uid://blif01qsg5rga" path="res://src/combat/effect_data.gd" id="3_wgeuw"]
+
+[sub_resource type="Resource" id="Resource_8kkbd"]
+script = ExtResource("2_yrc3s")
+damage_type = 1
+metadata/_custom_type_script = "uid://dmljxyc46d0jt"
+
+[sub_resource type="Resource" id="Resource_8t5od"]
+script = ExtResource("2_yrc3s")
+damage_type = 1
+metadata/_custom_type_script = "uid://dmljxyc46d0jt"
+
+[resource]
+script = ExtResource("1_lc67s")
+id = &"sling_shot"
+display_name = "Sling Shot"
+base_power = 6
+spark_bonus = 12
+spark_data = Array[ExtResource("2_yrc3s")]([SubResource("Resource_8kkbd"), SubResource("Resource_8t5od")])
+metadata/_custom_type_script = "uid://cxtgpmhavo7ao"
