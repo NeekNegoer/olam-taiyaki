@@ -3,6 +3,11 @@ extends Line2D
 
 const STEPS := 24
 
+var _from: Fighter
+var _to: Fighter
+var _color: Color
+var _until: float
+
 @onready var head: Polygon2D = $Head
 
 
@@ -24,3 +29,14 @@ func point_to(from: Vector2, to: Vector2, color: Color, until: float = 1.0) -> v
 	head.position = points[-1]
 	head.rotation = (p2 - p1).angle()
 
+
+func follow(from: Fighter, to: Fighter, color: Color, until: float = 1.0) -> void:
+	_from = from
+	_to = to
+	_color = color
+	_until = until
+	point_to(_from.arrow_point(), _to.arrow_point(), _color, _until)
+
+func _process(_delta: float) -> void:
+	if _from != null:
+		point_to(_from.arrow_point(), _to.arrow_point(), _color, _until)

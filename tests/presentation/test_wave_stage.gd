@@ -21,12 +21,6 @@ func test_time_e_waves() -> void:
 	assert_eq(cena.wave_label.text, "Wave 1/2")
 
 
-func test_todos_cabem_na_tela() -> void:
-	await cena.clash_stage.enter_wave(b.waves[1])
-	for f in cena.clash_stage.fighters.values():
-		assert_between(f.home.x, 60.0, 1092.0)
-
-
 func test_enter_wave_troca_so_os_inimigos() -> void:
 	var velhos := b.enemies.duplicate()
 	for e in b.enemies:

@@ -17,6 +17,7 @@ const ENTER_TIME := 0.8
 var speed: float = 1.0
 var playing: bool = false
 var fighters := {}
+var _dragging := false
 
 
 @onready var camera: CameraFx = $Camera
@@ -217,7 +218,7 @@ func show_plan(acao: Action) -> void:
 	if acao.is_clash():
 		until = 0.48
 	$Arrows.add_child(arrow)
-	arrow.point_to(from.arrow_point(), to.arrow_point(), color, until)
+	arrow.follow(from, to, color, until)
 
 
 func _add_enemies(enemies: Array[Combatant]) -> void:
@@ -252,5 +253,9 @@ func _process(delta: float) -> void:
 	_place()
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		_dragging = event.pressed
+	if event is InputEventMouseMotion and _dragging:
+		orbit.pan(event.relative)
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_BACKSPACE:
 		Engine.time_scale = 0.0 if Engine.time_scale > 0.0 else 1.0

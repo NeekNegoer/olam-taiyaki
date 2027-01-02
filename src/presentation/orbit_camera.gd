@@ -39,3 +39,11 @@ func to_screen(p: Vector3) -> Vector2:
 func scale_at(p: Vector3) -> float:
     var far: float = -(global_transform.affine_inverse() *p).z
     return REST_DISTANCE / far  
+
+
+func pan(delta: Vector2) -> void:
+    if focused:
+        return
+    rest.x = clampf(rest.x - delta.x * PAN_SENS, start.x - PAN_LIMIT.x, start.x + PAN_LIMIT.x)
+    rest.z = clampf(rest.z - delta.y * PAN_SENS, start.z - PAN_LIMIT.y, start.z + PAN_LIMIT.y)
+    center = rest
