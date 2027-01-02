@@ -10,6 +10,7 @@ extends Control
 @onready var help_button: Button = %HelpButton
 @onready var startbutton: Button = %StartButton
 @onready var field_bar: FieldLightBar = %FieldBar
+@onready var wave_label: Label = %WaveLabel
 
 
 const CARD_SCENE := preload("res://scenes/battle/skill_card.tscn")
@@ -23,10 +24,8 @@ func _ready() -> void:
 	var ben := Combatant.from_identity(preload("res://data/identities/ben_aprendiz.tres"))
 	var leannah := Combatant.from_identity(preload("res://data/identities/leannah_base.tres"))
 	var adin := Combatant.from_identity(preload("res://data/identities/adin_base.tres"))
-	var sombra1 := Combatant.from_identity(preload("res://data/identities/sombra.tres"))
-	var sombra2 := Combatant.from_identity(preload("res://data/identities/sombra.tres"))
-	sombra2.display_name = "Shadow"
-	battle = Battle.new([ben, leannah, adin]as Array[Combatant], [sombra1, sombra2]as Array[Combatant])
+	battle = Battle.new([ben, leannah, adin]as Array[Combatant], _shadows(2))
+	battle.add_wave(_shadows(3))
 	battle.rng.randomize()
 	clash_stage.setup(battle.allies, battle.enemies)
 	refresh()
@@ -35,8 +34,7 @@ func _ready() -> void:
 	help_button.pressed.connect(_on_help_pressed)	
 	startbutton.pressed.connect(_on_start_pressed)
 	fight_button.pressed.connect(_run_round)
-	for e in battle.enemies:
-		clash_stage.fighters[e].target_button.pressed.connect(_on_enemy_clicked.bind(e))
+	_connect_enemies()
 
 
 func _on_help_pressed() -> void:
@@ -59,6 +57,7 @@ func refresh() -> void:
 		if selected_skill != null and battle.action_of(e) != null:
 			clash_stage.fighters[e].target_button.text = weakness_text(selected_skill, e)
 	fight_button.disabled = not battle.is_ready()
+	wave_label.text = "Wave %d/%d" % [battle.wave_index + 1, battle.waves.size()]
 	if selected_ally != null and selected_skill != null:
 		info_label.text = "%s: choose an enemy" % selected_skill.display_name
 	else:
@@ -82,17 +81,20 @@ func _run_round() -> void:
 	for e in events:
 		await clash_stage.play_event(e)
 	var st := battle.finish()
+	if st == Battle.State.LOST:
+		info_label.text = Battle.DEFEAT_LINE
+		await get_tree().create_timer(2).timeout
+		clash_stage.revive_all()
+	if st == Battle.State.LOST or battle.next_wave():
+		await clash_stage.enter_wave(battle.enemies)
+		_connect_enemies()
 	clash_stage.show_status(battle.snapshot())
 	refresh()
 	if st == Battle.State.WON:
 		info_label.text = "Victory!"
-	elif st == Battle.State.LOST:
-		info_label.text = Battle.DEFEAT_LINE
-		await get_tree().create_timer(2).timeout
-		clash_stage.revive_all()
-		_start_round()
 	else:
 		_start_round()
+
 
 
 func _on_skill(ally: Combatant, skill: SkillData) -> void:
@@ -158,4 +160,17 @@ func _on_enemy_clicked(enemy: Combatant) -> void:
 	selected_ally = null
 	selected_skill = null
 	refresh()
-	
+
+
+func _shadows(count: int) -> Array[Combatant]:
+	var sombras: Array[Combatant] = []
+	for i in count:
+		var s := Combatant.from_identity(preload("res://data/identities/sombra.tres"))
+		s.display_name = "Shadow %d" % (i + 1)
+		sombras.append(s)
+	return sombras
+
+
+func _connect_enemies() -> void:
+	for e in battle.enemies:
+		clash_stage.fighters[e].target_button.pressed.connect(_on_enemy_clicked.bind(e))

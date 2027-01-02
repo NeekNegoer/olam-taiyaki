@@ -7,6 +7,11 @@ const SPARK_DELAY := 0.12
 const ROUND_PAUSE := 0.35
 const FIGHTER_SCENE := preload("res://scenes/combat/fighter.tscn")
 const ARROW_SCENE := preload("res://scenes/combat/action_arrow.tscn")
+const ALLY_X := 300
+const ENEMY_X := 852
+const SLOT_GAP := 110
+const ENTER_TIME := 0.8
+
 
 var speed: float = 1.0
 var playing: bool = false
@@ -167,9 +172,8 @@ func setup(allies: Array[Combatant], enemies: Array[Combatant]) -> void:
 	$FighterA.visible = false
 	$FighterB.visible = false
 	for i in allies.size():
-		_add_fighter(allies[i], Vector2(280 - i * 120, 400), 1)
-	for i in enemies.size():
-		_add_fighter(enemies[i], Vector2(920 + i * 120, 400), -1)
+		_add_fighter(allies[i], Vector2(ALLY_X - i * SLOT_GAP, 400), 1)
+	_add_enemies(enemies)
 
 
 func revive_all() -> void:
@@ -206,8 +210,22 @@ func show_plan(acao: Action) -> void:
 	arrow.point_to(from.arrow_point(), to.arrow_point(), color, until)
 
 
+func _add_enemies(enemies: Array[Combatant]) -> void:
+	for i in enemies.size():
+		_add_fighter(enemies[i], Vector2(ENEMY_X + i * SLOT_GAP, 400), -1)
 
 
+func enter_wave(enemies: Array[Combatant]) -> void:
+	for f in fighters.keys():
+		if fighters[f].facing == -1:
+			fighters[f].queue_free()
+			fighters.erase(f)
+	_add_enemies(enemies)
+	for c in enemies:
+		fighters[c].global_position.x += 500
+		fighters[c].return_home(ENTER_TIME)
+	await _wait(ENTER_TIME)
+		
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_BACKSPACE:
