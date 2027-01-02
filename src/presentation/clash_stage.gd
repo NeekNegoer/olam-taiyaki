@@ -18,6 +18,7 @@ var speed: float = 1.0
 var playing: bool = false
 var fighters := {}
 var _dragging := false
+var _tilting := false
 
 
 @onready var camera: CameraFx = $Camera
@@ -252,10 +253,15 @@ func _place() -> void:
 func _process(delta: float) -> void:
 	_place()
 
+
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+	if event is InputEventMouseButton and (event.button_index == MOUSE_BUTTON_LEFT or event.button_index == MOUSE_BUTTON_MIDDLE):
 		_dragging = event.pressed
 	if event is InputEventMouseMotion and _dragging:
 		orbit.pan(event.relative)
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_BACKSPACE:
 		Engine.time_scale = 0.0 if Engine.time_scale > 0.0 else 1.0
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT:
+		_tilting = event.pressed
+	if event is InputEventMouseMotion and _tilting:
+		orbit.tilt(event.relative.y)

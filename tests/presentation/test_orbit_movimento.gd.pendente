@@ -48,3 +48,12 @@ func test_release_volta_para_onde_o_jogador_deixou() -> void:
 	assert_almost_eq(cam.yaw, 0.0, 0.1)
 	assert_almost_eq(cam.distance, OrbitCamera.REST_DISTANCE, 0.1)
 	assert_false(cam.focused)
+
+
+func test_no_golpe_volta_ao_angulo_normal_e_depois_ao_do_jogador() -> void:
+	cam.tilt(9999.0)
+	cam.focus(25.0)
+	await wait_seconds(OrbitCamera.MOVE_TIME + 0.1)
+	assert_almost_eq(cam.pitch, OrbitCamera.REST_PITCH, 0.1)
+	await cam.release()
+	assert_almost_eq(cam.pitch, OrbitCamera.PITCH_MAX, 0.1)
