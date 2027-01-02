@@ -3,12 +3,38 @@
 [ext_resource type="Script" uid="uid://clykmeucdueea" path="res://src/presentation/clash_stage.gd" id="1_n3w3y"]
 [ext_resource type="Script" uid="uid://cbpoyan0xo4jt" path="res://src/presentation/camera_fx.gd" id="1_qckn2"]
 [ext_resource type="PackedScene" uid="uid://c6hu3t5jtprmx" path="res://scenes/combat/fighter.tscn" id="2_fghtr"]
+[ext_resource type="Script" uid="uid://u40wnt62owhc" path="res://src/presentation/orbit_camera.gd" id="4_brhjk"]
+
+[sub_resource type="Gradient" id="Gradient_wvcr0"]
+offsets = PackedFloat32Array(0, 0.27851462, 1)
+colors = PackedColorArray(0.2, 0.18039216, 0.25882354, 1, 0.3019608, 0.2784314, 0.38039216, 1, 0.36078432, 0.32941177, 0.4392157, 1)
+metadata/_snap_enabled = true
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_p0ek1"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_e2q2g"]
+noise = SubResource("FastNoiseLite_p0ek1")
+color_ramp = SubResource("Gradient_wvcr0")
+seamless = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dt4g1"]
+shading_mode = 0
+albedo_texture = SubResource("NoiseTexture2D_e2q2g")
+uv1_scale = Vector3(12, 12, 12)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_g0pve"]
+material = SubResource("StandardMaterial3D_dt4g1")
+size = Vector2(60, 60)
+
+[sub_resource type="Environment" id="Environment_g0pve"]
+background_mode = 1
+background_color = Color(0.3019608, 0.2784314, 0.38039216, 1)
 
 [node name="ClashStage" type="Node2D" unique_id=619610909]
 script = ExtResource("1_n3w3y")
 
 [node name="Camera" type="Camera2D" parent="." unique_id=38777657]
-position = Vector2(600, 300)
+position = Vector2(576, 324)
 script = ExtResource("1_qckn2")
 
 [node name="FighterA" parent="." unique_id=868401419 instance=ExtResource("2_fghtr")]
@@ -20,3 +46,14 @@ facing = -1
 
 [node name="Arrows" type="Node2D" parent="." unique_id=529230710]
 z_index = 1
+
+[node name="Orbit" type="Camera3D" parent="." unique_id=153334895]
+current = true
+fov = 40.0
+script = ExtResource("4_brhjk")
+
+[node name="Floor" type="MeshInstance3D" parent="." unique_id=1935856482]
+mesh = SubResource("PlaneMesh_g0pve")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=749585109]
+environment = SubResource("Environment_g0pve")

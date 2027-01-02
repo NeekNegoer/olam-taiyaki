@@ -1,0 +1,50 @@
+# Testes escritos pelo Claude
+extends GutTest
+
+var cam: OrbitCamera
+
+
+func before_each() -> void:
+	cam = OrbitCamera.new()
+	add_child_autofree(cam)
+
+
+func test_arrastar_desliza_sem_girar() -> void:
+	cam.pan(Vector2(-50, -30))
+	assert_gt(cam.center.x, cam.start.x, "arrastar para a esquerda mostra mais da direita")
+	assert_gt(cam.center.z, cam.start.z, "arrastar para cima mostra mais da frente")
+	assert_eq(cam.yaw, 0.0)
+
+
+func test_deslizar_tem_limite() -> void:
+	cam.pan(Vector2(-9999, -9999))
+	assert_almost_eq(cam.center.x, cam.start.x + OrbitCamera.PAN_LIMIT.x, 0.01)
+	assert_almost_eq(cam.center.z, cam.start.z + OrbitCamera.PAN_LIMIT.y, 0.01)
+	cam.pan(Vector2(9999, 9999))
+	assert_almost_eq(cam.center.x, cam.start.x - OrbitCamera.PAN_LIMIT.x, 0.01)
+
+
+func test_focus_gira_e_chega_perto() -> void:
+	cam.focus(20.0)
+	await wait_seconds(OrbitCamera.MOVE_TIME + 0.3)
+	assert_almost_eq(cam.yaw, 20.0, 0.1)
+	assert_almost_eq(cam.distance, OrbitCamera.FOCUS_DISTANCE, 0.1)
+
+
+func test_no_golpe_o_jogador_nao_mexe() -> void:
+	cam.focus(20.0)
+	var antes := cam.rest
+	cam.pan(Vector2(-50, 0))
+	assert_eq(cam.rest, antes)
+
+
+func test_release_volta_para_onde_o_jogador_deixou() -> void:
+	cam.pan(Vector2(-50, 0))
+	var deixou := cam.center
+	cam.focus(20.0)
+	await wait_seconds(OrbitCamera.MOVE_TIME + 0.3)
+	await cam.release()
+	assert_almost_eq(cam.center, deixou, Vector3.ONE * 0.01)
+	assert_almost_eq(cam.yaw, 0.0, 0.1)
+	assert_almost_eq(cam.distance, OrbitCamera.REST_DISTANCE, 0.1)
+	assert_false(cam.focused)
