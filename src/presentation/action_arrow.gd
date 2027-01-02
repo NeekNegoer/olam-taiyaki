@@ -13,7 +13,7 @@ var _until: float
 
 
 func point_to(from: Vector2, to: Vector2, color: Color, until: float = 1.0) -> void:
-	var height := from.distance_to(to) * 0.5
+	var height := from.distance_to(to) * 0.3
 	var top := (from + to)/2.0 - Vector2(0, height)
 	clear_points()
 	var p1 := from

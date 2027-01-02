@@ -197,7 +197,7 @@ func hide_intent() -> void:
 
 
 func arrow_point() -> Vector2:
-	return position + Vector2(45 * facing, -150) * scale
+	return position + Vector2(15 * facing, -150) * scale
 
 
 func highlight_power() -> void:
